@@ -518,18 +518,13 @@ export default function Home() {
                     every age. My friends know me for being a deep advocate for kids'
                     books and shows like Bluey. I've always loved these pieces of media
                     because they prove play isn’t just for early childhood. It’s the
-                    most intuitive way for adults to explore complex ideas, test
-                    boundaries, and learn without fear of breaking things. (
-                    <em>
-                      they are CRAZY good at hiding deep emotional and real-world truths
-                      inside simple, joyful play
-                    </em>
-                    )
+                    most intuitive way for adults to explore complex ideas and learn 
+                    without fear of breaking things.
                   </p>
                   <p style={{ margin: 0 }}>
                     Because of this, I always strive to design by making mistakes early,
                     poking at constraints, and sweating the tiny details that make
-                    software feel quietly delightful.
+                    a product feel quietly delightful.
                   </p>
                   <img 
                     src="strive-to-design-post-its.svg" 

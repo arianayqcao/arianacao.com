@@ -13,6 +13,11 @@ const bioDetails = [
     alt: "Figma",
   },
   {
+    logo: "/logos/hero-bio-subtitle/uw-logo.png",
+    label: "Informatics @UW",
+    alt: "University of Washington",
+  },
+  {
     logo: "/logos/hero-bio-subtitle/dh-logo.svg",
     label: "Design Lead @DubHacks",
     alt: "DubHacks",
