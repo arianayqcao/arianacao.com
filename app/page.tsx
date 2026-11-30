@@ -497,7 +497,7 @@ export default function Home() {
                     margin: 0,
                   }}
                 >
-                  Student at UW-Seattle, from the Bay Area.
+                  Play isn’t just for kids. It’s how the best products work.
                 </h2>
                 <div
                   data-cursor="text-regular"
@@ -551,47 +551,96 @@ export default function Home() {
                     a founder’s systems thinking, and a commitment to 
                     inclusive, women- and minority- centered tech to every team I join.
                   </p>
-                  <h3><em>Why the apple & caterpillar?</em></h3>
-                  <p style={{ margin: 0 }}>
-                    My portfolio is a love letter to The Very Hungry Caterpillar. 
-                    I wear this green scarf + red sweater combo pretty often. 
-                    One day, my friend said to me, 
-                    "Ariana, you look like the hungry caterpillar!"
-                    It's now becoming my brand, and I think it's perfectly fitting. 
-                    It's one of my most nostalgic childhood picture books, 
-                    and a reminder that great products grow through curiosity and 
-                    iteration. Look closely at the apple sticker, too: 
-                    the Chinese characters are my Chinese name. 
-                  </p>
-                  <p style={{ margin: 0 }}>
-                    I&apos;m driven by a desire to make technology more
-                    accessible and more magical ✨, especially through
-                    women-centered tech initiatives.
-                  </p>
                 </div>
               </div>
 
               {/* 1/3 spacer */}
-              <div
-                className="hidden md:block self-stretch shrink-0 bg-white"
-                style={{ width: 223 }}
-              />
+              <div className="hidden md:flex-1" />
 
-              {/* photo */}
-              <div
-                className="w-1/2 md:flex-1 md:min-w-0 relative rounded-sm overflow-hidden max-h-[80vh]"
-                style={{ aspectRatio: "3 / 2" }}
-              >
-                <Image 
-                  src="/images/ariana-in-davis-pointing-at-cows.jpg" 
-                  alt="Ariana Cao in Davis pointing at cows!" 
-                  fill className="object-cover" 
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+              {/* 2/3 content */}
+              <div className="flex flex-col gap-4 flex-1">
+
+                <div
+                  className="relative overflow-hidden rounded-sm"
+                  style={{ aspectRatio: "3 / 2" }}
+                >
+                  <Image
+                    src="/images/ariana-in-davis-pointing-at-cows.jpg"
+                    alt="Ariana Cao in Davis pointing at cows!"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                <div
+                  className="relative overflow-hidden rounded-sm"
+                  style={{ aspectRatio: "1 / 2" }}
+                >
+                  <Image
+                    src="/chinese-char-stacked.svg"
+                    alt="Chinese characters on apple sticker"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+
               </div>
             </div>
-
           </section>
 
+          {/* ── APPLE & CATERPILLAR ──────────────────────────────── */}
+          <section
+            aria-labelledby="apple-caterpillar-title"
+            className="relative flex items-center justify-center w-full overflow-hidden"
+            style={{ minHeight: 460, padding: "64px 16px" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/about-behind-apple-caterpillar.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-1/2 w-[min(58vw,520px)] -translate-y-1/2"
+            />
+            <div
+              className="relative z-10 w-full max-w-[590px] border-[12px] border-white p-6 md:p-8 md:-translate-x-16"
+              style={{ background: "#ffdf8b" }}
+            >
+              <h2
+                id="apple-caterpillar-title"
+                data-cursor="text-large"
+                style={{
+                  fontFamily: "var(--font-primary)",
+                  fontWeight: "var(--weight-bold)",
+                  fontSize: "var(--text-xl)",
+                  color: "#000",
+                  lineHeight: "var(--leading-snug)",
+                  margin: "0 0 16px",
+                }}
+              >
+                <em>Why the apple &amp; caterpillar?</em>
+              </h2>
+              <div
+                data-cursor="text-regular"
+                className="flex flex-col"
+                style={{
+                  gap: 12,
+                  fontFamily: "var(--font-primary)",
+                  fontWeight: "var(--weight-regular)",
+                  fontSize: "var(--text-md)",
+                  color: "#000",
+                  lineHeight: "var(--leading-body)",
+                }}
+              >
+                <p style={{ margin: 0 }}>
+                  My portfolio is a love letter to The Very Hungry Caterpillar. I wear this green scarf + red sweater combo pretty often. One day, my friend said to me, “Ariana, you look like the hungry caterpillar!” It&apos;s now becoming my brand, and I think it&apos;s perfectly fitting. It&apos;s one of my most nostalgic childhood picture books, and a reminder that great products grow through curiosity and iteration. Look closely at the apple sticker, too: the Chinese characters are my Chinese name.
+                </p>
+                <p style={{ margin: 0 }}>
+                  It&apos;s a small nod to my heritage :), something I try to honor in my work and life as much as possible.
+                </p>
+              </div>
+            </div>
+          </section>
+          
           {/* ── LOGO STRIP ───────────────────────────────────────── */}
           <section
             className="flex flex-col items-start w-full overflow-hidden"
@@ -813,13 +862,13 @@ export default function Home() {
                       Loves
                     </span>
                     <div
-                      className="flex flex-col"
+                      className="flex flex-col gap-1"
                       style={{
                         fontFamily: "var(--font-primary)",
                         fontWeight: "var(--weight-regular)",
                         fontSize: "var(--text-md)",
                         color: "#000",
-                        lineHeight: "var(--leading-body)",
+                        lineHeight: "var(--leading-snug)",
                       }}
                     >
                       {LOVES.map((item) => (
