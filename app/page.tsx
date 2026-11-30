@@ -514,8 +514,54 @@ export default function Home() {
                   }}
                 >
                   <p style={{ margin: 0 }}>
-                    I&apos;m a 4th-year undergrad student pursuing Informatics
-                    at the University of Washington in Seattle.
+                    Hi. I'm an Informatics student at the 
+                    University of Washington who believes play is 
+                    fundamental to how we learn, build, and connect at 
+                    every age. 
+
+                    My friends know me for being a deep advocate for kids' books and 
+                    shows like Bluey. I've always loved these pieces of media because 
+                    they prove play isn’t just for early childhood. 
+                    It’s the most intuitive way for adults to explore complex ideas, 
+                    test boundaries, and learn without fear of breaking things.
+                    
+                    (<em>they are CRAZY good at hiding deep emotional and real-world 
+                    truths inside simple, joyful play</em>)
+                  </p>
+                  <p style={{ margin: 0 }}>
+                    Because of this, I always strive to design by
+                  </p>
+                  <img 
+                    src="strive-to-design-post-its.svg" 
+                    alt="post-it notes with making mistakes early 
+                        sweating the tiny details
+                        poking at constraints" 
+                  />
+                  <p style={{ margin: 0 }}>
+                    that make software feel 
+                    quietly delightful.
+                  </p>
+                  <p style={{ margin: 0 }}>
+                    That mindset drives everything I build: from 
+                    designing playful experiences for DubHacks (the Pacific 
+                    Northwest’s largest hackathon) and leading Figma at UW, to 
+                    prototyping AI-powered learning tools targeted towards ADHD college students at Maximal 
+                    Learning and wiring up physical computing hardware. 
+                    Above all, I love bringing an educator’s clarity, 
+                    a founder’s systems thinking, and a commitment to 
+                    inclusive, women- and minority- centered tech to every team I join.
+                  </p>
+                  <h3><em>Why the apple & caterpillar?</em></h3>
+                  <p style={{ margin: 0 }}>
+                    My portfolio is a love letter to The Very Hungry Caterpillar. 
+                    I wear this green scarf + red sweater combo pretty often. 
+                    One day, my friend said to me, 
+                    "Ariana, you look like the hungry caterpillar!"
+                    It's now becoming my brand, and I think it's perfectly fitting. 
+                    It's one of my most nostalgic childhood picture books, 
+                    and a reminder that great products grow through curiosity and 
+                    iteration. Look closely at the apple sticker, too: 
+                    the Chinese characters are my Chinese name. 
                   </p>
                   <p style={{ margin: 0 }}>
                     I&apos;m driven by a desire to make technology more
