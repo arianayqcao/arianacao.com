@@ -50,7 +50,7 @@ export default function BioHeadlineReveal() {
         fontFamily: "var(--font-primary)",
         fontWeight: "var(--weight-bold)",
         color: "#000",
-        lineHeight: "normal",
+        lineHeight: "1.2",
         margin: 0,
         textAlign: "center",
       }}

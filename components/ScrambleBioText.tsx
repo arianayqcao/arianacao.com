@@ -6,63 +6,122 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Scramble-reveal for the bio detail line. Starts at INTRO_REVEAL_DELAY so
- * it lands in sync with HeroTitleReveal's "ariana cao." reveal.
- */
-export default function ScrambleBioText({ text }: { text: string }) {
-  const textRef = useRef<HTMLParagraphElement>(null);
+const bioDetails = [
+  {
+    logo: "/logos/hero-bio-subtitle/figma-dark.svg",
+    label: "Campus Leader @Figma",
+    alt: "Figma",
+  },
+  {
+    logo: "/logos/hero-bio-subtitle/dh-logo.svg",
+    label: "Design Lead @DubHacks",
+    alt: "DubHacks",
+  },
+  {
+    logo: "/logos/hero-bio-subtitle/max-logo.svg",
+    label: "Prev. Product Design @Maximal",
+    alt: "Maximal",
+  },
+];
+
+/** Logo-caption bio details with the existing character scramble treatment. */
+export default function ScrambleBioText() {
+  const detailsRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (!textRef.current) return;
+      const details = detailsRef.current;
+      if (!details) return;
 
-      let tween: gsap.core.Tween | null = null;
+      const captions = Array.from(details.querySelectorAll<HTMLElement>("[data-scramble-caption]"));
+      let timeline: gsap.core.Timeline | null = null;
 
-      ScrollTrigger.create({
-        trigger: textRef.current,
+      gsap.set(details, { y: 40, autoAlpha: 0 });
+
+      const trigger = ScrollTrigger.create({
+        trigger: details,
         start: "top 85%",
-        once: true,   // only trigger once, like intro reveal
+        once: true,
         onEnter: () => {
-          tween = gsap.to(textRef.current, {
-            duration: 1.5,
-            delay: INTRO_REVEAL_DELAY,
-            scrambleText: {
-              text,
-              chars: "upperAndLowerCase",
-              revealDelay: 0.2,   // 0 = start revealing immediately
-              speed: 0.9,         // lower = slower
-              delimiter: "",      // char by char, not word for word
-            },
-            ease: "none",
+          timeline = gsap.timeline({
+            delay: INTRO_REVEAL_DELAY + 0.2,
+          });
+
+          timeline.to(details, {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.6,
+            ease: "circ.out",
+          });
+
+          timeline.addLabel("scramble", ">");
+          captions.forEach((caption) => {
+            timeline?.to(
+              caption,
+              {
+                duration: 1.5,
+                scrambleText: {
+                  text: caption.textContent ?? "",
+                  chars: "upperAndLowerCase",
+                  revealDelay: 0.2,
+                  speed: 0.9,
+                  delimiter: "",
+                },
+                ease: "none",
+              },
+              "scramble"
+            );
           });
         },
       });
 
       return () => {
-        tween?.kill();
-        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        timeline?.kill();
+        trigger.kill();
       };
     },
-    { scope: textRef, dependencies: [text] }
+    { scope: detailsRef }
   );
-      
 
   return (
-    <p
-      ref={textRef}
-      data-cursor="text-regular"
+    <div
+      ref={detailsRef}
+      aria-label="Design experience"
       style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: "var(--text-md)",
-        color: "rgba(0,0,0,0.7)",
-        lineHeight: "normal",
-        margin: 0,
-        fontStyle: "normal",
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        alignItems: "flex-start",
+        columnGap: 24,
+        rowGap: 4,
+        width: "100%",
       }}
     >
-      {text}
-    </p>
+      {bioDetails.map(({ logo, label, alt }) => (
+        <div
+          key={label}
+          style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}
+        >
+          <img src={logo} alt={alt} width={16} height={16} />
+          <p
+            data-scramble-caption
+            data-cursor="text-regular"
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "var(--text-md)",
+              color: "rgba(0,0,0,0.7)",
+              lineHeight: "normal",
+              letterSpacing: "-0.8px",
+              margin: 0,
+              fontStyle: "normal",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {label}
+          </p>
+        </div>
+      ))}
+    </div>
   );
 }

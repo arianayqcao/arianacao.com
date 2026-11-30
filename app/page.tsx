@@ -376,11 +376,7 @@ export default function Home() {
             >
               <BioHeadlineReveal />
 
-              <ScrambleBioText
-                text={
-                  "Based in Seattle, WA.\nConstantly collecting free magazines, making tea."
-                }
-              />
+              <ScrambleBioText />
             </div>
           </section>
 
