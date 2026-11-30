@@ -587,6 +587,7 @@ export default function Home() {
             </div>
           </section>
 
+          {/* ── SKILLS / LOVES ───────────────────────────────────── */}
           <section className="flex flex-col items-start w-full gap-16" style={{ padding: 128 }}>
             {/* ── SKILLS ───────────────────────────────────────────── */}
             <div
@@ -676,62 +677,16 @@ export default function Home() {
               className="flex flex-col items-start w-full"
             >
               <div
-                className="flex flex-col md:flex-row items-start w-full gap-8 md:gap-16"
+                className="flex flex-col md:flex-row w-full gap-8"
                 style={{
                   maxWidth: "var(--max-width-content)",
                   width: "100%",
                   margin: "0 auto",
                 }}
               >
-                {/* left: grid + loves */}
-                <div
-                  className="flex flex-col md:flex-row flex-1 min-w-0 w-full"
-                  style={{ gap: 32 }}
-                >
 
-                  {/* loves */}
-                  <div
-                    data-cursor="text-regular"
-                    className="flex flex-col w-full md:w-[145px] shrink-0"
-                    style={{ gap: 16 }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "var(--text-xxs)",
-                        color: "rgba(0,0,0,0.5)",
-                        textTransform: "uppercase",
-                        letterSpacing: "var(--tracking-wider)",
-                        lineHeight: "var(--leading-snug)",
-                      }}
-                    >
-                      Loves
-                    </span>
-                    <div
-                      className="flex flex-col"
-                      style={{
-                        fontFamily: "var(--font-primary)",
-                        fontWeight: "var(--weight-regular)",
-                        fontSize: "var(--text-md)",
-                        color: "#000",
-                        lineHeight: "var(--leading-body)",
-                      }}
-                    >
-                      {LOVES.map((item) => (
-                        <span
-                          key={item}
-                          tabIndex={0}
-                          className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* media collage */}
-                <div className="shrink-0 w-full md:flex-1 md:min-w-0">
+                {/* left: media collage */}
+                <div className="w-full md:min-w-2/3">
                   <div className="relative h-[470px] w-full md:h-[520px]">
                     {Object.entries(LOVE_PHOTOS).flatMap(([love, files]) =>
                       files.map((file, i) => {
@@ -786,6 +741,54 @@ export default function Home() {
                     )}
                   </div>
                 </div>
+
+                {/* right: loves */}
+                <div
+                  className="w-full md:w-1/3"
+                  style={{ gap: 32 }}
+                >
+
+                  {/* loves */}
+                  <div
+                    data-cursor="text-regular"
+                    className="flex flex-col w-full md:w-[145px] shrink-0"
+                    style={{ gap: 16 }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "var(--text-xxs)",
+                        color: "rgba(0,0,0,0.5)",
+                        textTransform: "uppercase",
+                        letterSpacing: "var(--tracking-wider)",
+                        lineHeight: "var(--leading-snug)",
+                      }}
+                    >
+                      Loves
+                    </span>
+                    <div
+                      className="flex flex-col"
+                      style={{
+                        fontFamily: "var(--font-primary)",
+                        fontWeight: "var(--weight-regular)",
+                        fontSize: "var(--text-md)",
+                        color: "#000",
+                        lineHeight: "var(--leading-body)",
+                      }}
+                    >
+                      {LOVES.map((item) => (
+                        <span
+                          key={item}
+                          tabIndex={0}
+                          className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </section>
           </section>
