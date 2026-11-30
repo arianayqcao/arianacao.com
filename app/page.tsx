@@ -483,7 +483,7 @@ export default function Home() {
             >
               {/* text */}
               <div
-                className="flex flex-col flex-1 min-w-0 self-stretch"
+                className="flex flex-col flex-[2] min-w-0 self-stretch"
                 style={{ gap: 16 }}
               >
                 <h2
@@ -507,61 +507,55 @@ export default function Home() {
                     fontSize: "var(--text-md)",
                     color: "#000",
                     lineHeight: "normal",
-                    whiteSpace: "pre-wrap",
                     display: "flex",
                     flexDirection: "column",
                     gap: 12,
                   }}
                 >
                   <p style={{ margin: 0 }}>
-                    Hi. I'm an Informatics student at the 
-                    University of Washington who believes play is 
-                    fundamental to how we learn, build, and connect at 
-                    every age. 
-
-                    My friends know me for being a deep advocate for kids' books and 
-                    shows like Bluey. I've always loved these pieces of media because 
-                    they prove play isn’t just for early childhood. 
-                    It’s the most intuitive way for adults to explore complex ideas, 
-                    test boundaries, and learn without fear of breaking things.
-                    
-                    (<em>they are CRAZY good at hiding deep emotional and real-world 
-                    truths inside simple, joyful play</em>)
+                    Hi. I'm an Informatics student at the University of Washington who
+                    believes play is fundamental to how we learn, build, and connect at
+                    every age. My friends know me for being a deep advocate for kids'
+                    books and shows like Bluey. I've always loved these pieces of media
+                    because they prove play isn’t just for early childhood. It’s the
+                    most intuitive way for adults to explore complex ideas, test
+                    boundaries, and learn without fear of breaking things. (
+                    <em>
+                      they are CRAZY good at hiding deep emotional and real-world truths
+                      inside simple, joyful play
+                    </em>
+                    )
                   </p>
                   <p style={{ margin: 0 }}>
-                    Because of this, I always strive to design by
+                    Because of this, I always strive to design by making mistakes early,
+                    poking at constraints, and sweating the tiny details that make
+                    software feel quietly delightful.
                   </p>
                   <img 
                     src="strive-to-design-post-its.svg" 
                     alt="post-it notes with making mistakes early 
-                        sweating the tiny details
-                        poking at constraints" 
-                  />
+                    sweating the tiny details
+                    poking at constraints" />
                   <p style={{ margin: 0 }}>
-                    that make software feel 
-                    quietly delightful.
-                  </p>
-                  <p style={{ margin: 0 }}>
-                    That mindset drives everything I build: from 
-                    designing playful experiences for DubHacks (the Pacific 
-                    Northwest’s largest hackathon) and leading Figma at UW, to 
-                    prototyping AI-powered learning tools targeted towards ADHD college students at Maximal 
-                    Learning and wiring up physical computing hardware. 
-                    Above all, I love bringing an educator’s clarity, 
-                    a founder’s systems thinking, and a commitment to 
-                    inclusive, women- and minority- centered tech to every team I join.
+                    That mindset drives everything I build: from designing playful
+                    experiences for DubHacks (the Pacific Northwest’s largest hackathon)
+                    and leading Figma at UW, to prototyping AI-powered learning tools
+                    targeted towards ADHD college students at Maximal Learning and
+                    wiring up physical computing hardware. Above all, I love bringing an
+                    educator’s clarity, a founder’s systems thinking, and a commitment
+                    to inclusive, women- and minority- centered tech to every team I
+                    join.
                   </p>
                 </div>
               </div>
 
-              {/* 1/3 spacer */}
-              <div className="hidden md:flex-1" />
+              {/* blank space in between */}
+              <div className="hidden md:block md:flex-1" />
 
-              {/* 2/3 content */}
-              <div className="flex flex-col gap-4 flex-1">
-
+              {/* photo */}
+              <div className="flex flex-col gap-4 flex-[2]">
                 <div
-                  className="relative overflow-hidden rounded-sm"
+                  className="relative overflow-hidden rounded-sm w-full"
                   style={{ aspectRatio: "3 / 2" }}
                 >
                   <Image
@@ -571,19 +565,6 @@ export default function Home() {
                     className="object-cover"
                   />
                 </div>
-
-                <div
-                  className="relative overflow-hidden rounded-sm"
-                  style={{ aspectRatio: "1 / 2" }}
-                >
-                  <Image
-                    src="/chinese-char-stacked.svg"
-                    alt="Chinese characters on apple sticker"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-
               </div>
             </div>
           </section>
@@ -602,7 +583,7 @@ export default function Home() {
               className="pointer-events-none absolute right-0 top-1/2 w-[min(58vw,520px)] -translate-y-1/2"
             />
             <div
-              className="relative z-10 w-full max-w-[590px] border-[12px] border-white p-6 md:p-8 md:-translate-x-16"
+              className="relative z-10 w-full max-w-[590px] border-[12px] border-white p-6 md:p-8 md:translate-x-32"
               style={{ background: "#ffdf8b" }}
             >
               <h2
