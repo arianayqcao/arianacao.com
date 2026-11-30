@@ -587,13 +587,10 @@ export default function Home() {
             </div>
           </section>
 
-          {/* ── SKILLS ───────────────────────────────────────────── */}
-          <section
-            className="flex flex-col items-start w-full"
-            style={{ paddingInline: 16, paddingTop: 16, paddingBottom: 200 }}
-          >
+          <section className="flex flex-col items-start w-full gap-16" style={{ padding: 128 }}>
+            {/* ── SKILLS ───────────────────────────────────────────── */}
             <div
-              className="flex flex-col md:flex-row items-start w-full gap-8 md:gap-16"
+              className="flex flex-col items-start w-full"
               style={{
                 maxWidth: "var(--max-width-content)",
                 width: "100%",
@@ -674,124 +671,123 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </section>
-          {/* ── LOVES ───────────────────────────────────────────── */}
-          <section
-            className="flex flex-col items-start w-full"
-            style={{ paddingInline: 16, paddingTop: 16, paddingBottom: 200 }}
-          >
-            <div
-              className="flex flex-col md:flex-row items-start w-full gap-8 md:gap-16"
-              style={{
-                maxWidth: "var(--max-width-content)",
-                width: "100%",
-                margin: "0 auto",
-              }}
+            {/* ── LOVES ───────────────────────────────────────────── */}
+            <section
+              className="flex flex-col items-start w-full"
             >
-              {/* left: grid + loves */}
               <div
-                className="flex flex-col md:flex-row flex-1 min-w-0 w-full"
-                style={{ gap: 32 }}
+                className="flex flex-col md:flex-row items-start w-full gap-8 md:gap-16"
+                style={{
+                  maxWidth: "var(--max-width-content)",
+                  width: "100%",
+                  margin: "0 auto",
+                }}
               >
-
-                {/* loves */}
+                {/* left: grid + loves */}
                 <div
-                  data-cursor="text-regular"
-                  className="flex flex-col w-full md:w-[145px] shrink-0"
-                  style={{ gap: 16 }}
+                  className="flex flex-col md:flex-row flex-1 min-w-0 w-full"
+                  style={{ gap: 32 }}
                 >
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "var(--text-xxs)",
-                      color: "rgba(0,0,0,0.5)",
-                      textTransform: "uppercase",
-                      letterSpacing: "var(--tracking-wider)",
-                      lineHeight: "var(--leading-snug)",
-                    }}
-                  >
-                    Loves
-                  </span>
+
+                  {/* loves */}
                   <div
-                    className="flex flex-col"
-                    style={{
-                      fontFamily: "var(--font-primary)",
-                      fontWeight: "var(--weight-regular)",
-                      fontSize: "var(--text-md)",
-                      color: "#000",
-                      lineHeight: "var(--leading-body)",
-                    }}
+                    data-cursor="text-regular"
+                    className="flex flex-col w-full md:w-[145px] shrink-0"
+                    style={{ gap: 16 }}
                   >
-                    {LOVES.map((item) => (
-                      <span
-                        key={item}
-                        tabIndex={0}
-                        className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                    <span
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "var(--text-xxs)",
+                        color: "rgba(0,0,0,0.5)",
+                        textTransform: "uppercase",
+                        letterSpacing: "var(--tracking-wider)",
+                        lineHeight: "var(--leading-snug)",
+                      }}
+                    >
+                      Loves
+                    </span>
+                    <div
+                      className="flex flex-col"
+                      style={{
+                        fontFamily: "var(--font-primary)",
+                        fontWeight: "var(--weight-regular)",
+                        fontSize: "var(--text-md)",
+                        color: "#000",
+                        lineHeight: "var(--leading-body)",
+                      }}
+                    >
+                      {LOVES.map((item) => (
+                        <span
+                          key={item}
+                          tabIndex={0}
+                          className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* media collage */}
+                <div className="shrink-0 w-full md:flex-1 md:min-w-0">
+                  <div className="relative h-[470px] w-full md:h-[520px]">
+                    {Object.entries(LOVE_PHOTOS).flatMap(([love, files]) =>
+                      files.map((file, i) => {
+                        const offset = photoOffsets[file] ?? { x: 0, y: 0 };
+                        const layout = LOVE_PHOTO_LAYOUT[file];
+
+                        return (
+                          <div
+                            key={`${love}-${file}`}
+                            className={`absolute select-none ${draggingPhoto === file ? "cursor-grabbing" : "cursor-grab"}`}
+                            style={{
+                              left: `${layout.left}%`,
+                              top: `${layout.top}%`,
+                              width: `${layout.width}%`,
+                              zIndex: draggingPhoto === file ? 50 : i + 1,
+                              transform: `translate(${offset.x}px, ${offset.y}px) rotate(${layout.rotate}deg)`,
+                              touchAction: "none",
+                            }}
+                            onPointerDown={(event) => {
+                              event.currentTarget.setPointerCapture(event.pointerId);
+                              photoDrag.current = { file, x: event.clientX, y: event.clientY, offsetX: offset.x, offsetY: offset.y };
+                              setDraggingPhoto(file);
+                            }}
+                            onPointerMove={(event) => {
+                              const drag = photoDrag.current;
+                              if (!drag || drag.file !== file) return;
+                              setPhotoOffsets((current) => ({
+                                ...current,
+                                [file]: { x: drag.offsetX + event.clientX - drag.x, y: drag.offsetY + event.clientY - drag.y },
+                              }));
+                            }}
+                            onPointerUp={() => {
+                              photoDrag.current = null;
+                              setDraggingPhoto(null);
+                            }}
+                            onPointerCancel={() => {
+                              photoDrag.current = null;
+                              setDraggingPhoto(null);
+                            }}
+                          >
+                            <Image
+                              src={`/for-portfolio-about/${file}`}
+                              alt={file.replace(/[-.].*/, "").replaceAll("-", " ")}
+                              width={LOVE_PHOTO_DIMENSIONS[file][0]}
+                              height={LOVE_PHOTO_DIMENSIONS[file][1]}
+                              draggable={false}
+                              className="block h-auto w-full pointer-events-none shadow-lg"
+                            />
+                          </div>
+                        );
+                      })
+                    )}
                   </div>
                 </div>
               </div>
-
-              {/* media collage */}
-              <div className="shrink-0 w-full md:flex-1 md:min-w-0">
-                <div className="relative h-[470px] w-full md:h-[520px]">
-                  {Object.entries(LOVE_PHOTOS).flatMap(([love, files]) =>
-                    files.map((file, i) => {
-                      const offset = photoOffsets[file] ?? { x: 0, y: 0 };
-                      const layout = LOVE_PHOTO_LAYOUT[file];
-
-                      return (
-                        <div
-                          key={`${love}-${file}`}
-                          className={`absolute select-none ${draggingPhoto === file ? "cursor-grabbing" : "cursor-grab"}`}
-                          style={{
-                            left: `${layout.left}%`,
-                            top: `${layout.top}%`,
-                            width: `${layout.width}%`,
-                            zIndex: draggingPhoto === file ? 50 : i + 1,
-                            transform: `translate(${offset.x}px, ${offset.y}px) rotate(${layout.rotate}deg)`,
-                            touchAction: "none",
-                          }}
-                          onPointerDown={(event) => {
-                            event.currentTarget.setPointerCapture(event.pointerId);
-                            photoDrag.current = { file, x: event.clientX, y: event.clientY, offsetX: offset.x, offsetY: offset.y };
-                            setDraggingPhoto(file);
-                          }}
-                          onPointerMove={(event) => {
-                            const drag = photoDrag.current;
-                            if (!drag || drag.file !== file) return;
-                            setPhotoOffsets((current) => ({
-                              ...current,
-                              [file]: { x: drag.offsetX + event.clientX - drag.x, y: drag.offsetY + event.clientY - drag.y },
-                            }));
-                          }}
-                          onPointerUp={() => {
-                            photoDrag.current = null;
-                            setDraggingPhoto(null);
-                          }}
-                          onPointerCancel={() => {
-                            photoDrag.current = null;
-                            setDraggingPhoto(null);
-                          }}
-                        >
-                          <Image
-                            src={`/for-portfolio-about/${file}`}
-                            alt={file.replace(/[-.].*/, "").replaceAll("-", " ")}
-                            width={LOVE_PHOTO_DIMENSIONS[file][0]}
-                            height={LOVE_PHOTO_DIMENSIONS[file][1]}
-                            draggable={false}
-                            className="block h-auto w-full pointer-events-none shadow-lg"
-                          />
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-            </div>
+            </section>
           </section>
         </main>
 
