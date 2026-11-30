@@ -7,7 +7,10 @@
 }
 
 ::selection {
-  background: #93f200;
+  background: #d4fa99;
+  color: #0f1900;
+  text-decoration: underline;
+  text-decoration-color: #3b6200;
 }
 
 

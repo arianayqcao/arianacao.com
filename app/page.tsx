@@ -604,7 +604,6 @@ export default function Home() {
                 margin: "0 auto",
               }}
             >
-              {/* left: grid + loves */}
               <div
                 className="flex flex-col md:flex-row flex-1 min-w-0 w-full"
                 style={{ gap: 32 }}
@@ -677,6 +676,27 @@ export default function Home() {
                     </Fragment>
                   ))}
                 </div>
+              </div>
+            </div>
+          </section>
+          {/* ── LOVES ───────────────────────────────────────────── */}
+          <section
+            className="flex flex-col items-start w-full"
+            style={{ paddingInline: 16, paddingTop: 16, paddingBottom: 200 }}
+          >
+            <div
+              className="flex flex-col md:flex-row items-start w-full gap-8 md:gap-16"
+              style={{
+                maxWidth: "var(--max-width-content)",
+                width: "100%",
+                margin: "0 auto",
+              }}
+            >
+              {/* left: grid + loves */}
+              <div
+                className="flex flex-col md:flex-row flex-1 min-w-0 w-full"
+                style={{ gap: 32 }}
+              >
 
                 {/* loves */}
                 <div

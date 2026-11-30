@@ -52,48 +52,12 @@ export default function BioHeadlineReveal() {
         color: "#000",
         lineHeight: "normal",
         margin: 0,
+        textAlign: "center",
       }}
     >
-      Ariana is an Informatics student at the University of Washington 
-      crafting playful and quietly delightful experiences where digital 
-      design meets physical interaction.{" "}
-      {/* <span className="block md:hidden" aria-hidden="true" /> */}
-      {/* <span
-        style={{
-          textDecoration: "underline",
-          textDecorationColor: "#93f200",
-          textDecorationThickness: "12%",
-          textDecorationSkipInk: "none",
-        }}
-      >
-        playful
-      </span> */}
-      {/* ,{" "} */}
-      {/* <span className="block md:hidden" aria-hidden="true" /> */}
-      {/* <span
-        style={{
-          textDecoration: "underline",
-          textDecorationColor: "#93f200",
-          textDecorationThickness: "12%",
-          textDecorationSkipInk: "none",
-        }}
-      >
-        inclusive
-      </span> */}
-      {/* ,&nbsp; */}
-      {/* <span className="block md:hidden" aria-hidden="true" /> */}
-      {/* and{" "} */}
-      {/* <span
-        style={{
-          textDecoration: "underline",
-          textDecorationColor: "#93f200",
-          textDecorationThickness: "12%",
-          textDecorationSkipInk: "none",
-        }}
-      >
-        quietly delightful
-      </span> */}
-      {/* . */}
+      Ariana is a product designer who <br />
+      builds like an engineer, thinks like a founder, <br />
+      and prototypes like a kid.
     </p>
   );
 }
