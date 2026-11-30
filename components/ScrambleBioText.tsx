@@ -45,7 +45,7 @@ export default function ScrambleBioText() {
         once: true,
         onEnter: () => {
           timeline = gsap.timeline({
-            delay: INTRO_REVEAL_DELAY + 0.2,
+            delay: INTRO_REVEAL_DELAY + 0.3,
           });
 
           timeline.to(details, {
@@ -65,7 +65,7 @@ export default function ScrambleBioText() {
                   text: caption.textContent ?? "",
                   chars: "upperAndLowerCase",
                   revealDelay: 0.2,
-                  speed: 0.9,
+                  speed: 1,
                   delimiter: "",
                 },
                 ease: "none",
@@ -101,7 +101,7 @@ export default function ScrambleBioText() {
       {bioDetails.map(({ logo, label, alt }) => (
         <div
           key={label}
-          style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}
+          style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}
         >
           <img src={logo} alt={alt} width={16} height={16} />
           <p
@@ -112,10 +112,11 @@ export default function ScrambleBioText() {
               fontSize: "var(--text-md)",
               color: "rgba(0,0,0,0.7)",
               lineHeight: "normal",
-              letterSpacing: "-0.8px",
+              letterSpacing: "0",
               margin: 0,
               fontStyle: "normal",
               whiteSpace: "nowrap",
+              wordSpacing: "-0.1em",
             }}
           >
             {label}
