@@ -423,7 +423,7 @@ export default function DubcoinSystemPage() {
             <Section
               id="version-one"
               label="Version 1 · 2025"
-              title="We explored three models for DubCoin redemption."
+              title="Exploring three models for DubCoin redemption."
             >
               <p>
                 The hardest question was how hackers should redeem DubCoins. 
@@ -459,21 +459,13 @@ export default function DubcoinSystemPage() {
                 and mark the item claimed.
               </p>
 
-              <Media
-                width={1024}
-                height={768}
-                src="/images/DubCoin/hacker-profile-screens.png"
-                alt="Screens from the 2025 DubHacks hacker profile"
-                caption="The first release combined a hacker profile, DubCoins, directory, and event information."
-              />
-
             </Section>
 
             {/* ---------- Version 1 ---------- */}
             <Section
               id="version-one"
               label="Version 1 · 2025"
-              title="We explored three models for DubCoin redemption."
+              title="We chose QR redemption because it built on a familiar workflow."
             >
               <p>
                 Each hacker had a personal QR code;
