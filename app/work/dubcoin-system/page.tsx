@@ -200,6 +200,7 @@ function Media({
         alt={alt}
         width={width}
         height={height}
+        unoptimized={src.toLowerCase().endsWith(".gif")}
         sizes="(max-width: 760px) 100vw, 920px"
       />
       <figcaption>{caption}</figcaption>
