@@ -435,6 +435,7 @@ export default function DubcoinSystemPage() {
                 countdown, navigation, and judging.
               </p>
               <h3>Pick-up system (rejected).</h3>
+              <Media width={1200} height={900} src="/images/DubCoin/ideation-sketches-pick-up-system.jpg" alt="Ideation sketches for the DubCoin prize pick-up system" caption="Pick-up system: hackers redeem on their own device and collect prizes at a table." />
               <p>
                 Hackers redeem on their own device, then pick up at a table.
               </p>
@@ -444,11 +445,13 @@ export default function DubcoinSystemPage() {
                 <li>• Hackers go up in waves; caps of 3-4 items; prizes unlock late to keep people for closing ceremony</li>
               </ul>
               <h3>Revamped manual typing.</h3>
+              <Media width={1200} height={900} src="/images/DubCoin/ideation-sketches-typing.jpg" alt="Ideation sketches for staff manually looking up and typing DubCoin redemptions" caption="Manual typing: staff search for a hacker and record each prize redemption." />
               <p>
                 Staff would still look hackers up by hand, but in a purpose-built 
                 search tool instead of a shared Excel sheet.
               </p>
               <h3>QR redemption (shipped).</h3>
+              <Media width={1200} height={900} src="/images/DubCoin/ideation-sketch-qr-codes.jpg" alt="Ideation sketches for redeeming DubCoins with personal QR codes" caption="QR redemption using a personal code at the prize table." />
               <p>
                 Every hacker gets a personal QR code, the same kind used for earning 
                 at workshops. Staff scan it at the prize table, check redemption history, 
