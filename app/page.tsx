@@ -470,7 +470,7 @@ export default function Home() {
           {/* ── ABOUT ────────────────────────────────────────────── */}
           <section
             className="flex flex-col items-start w-full pb-4 md:pb-16"
-            style={{ padding: 128 }}
+            style={{ padding: '32px 128px' }}
           >
             <div
               className="flex flex-col md:flex-row items-start w-full"
@@ -504,7 +504,7 @@ export default function Home() {
                   style={{
                     fontFamily: "var(--font-primary)",
                     fontWeight: "var(--weight-regular)",
-                    fontSize: "var(--text-md)",
+                    fontSize: "var(--text-sm)",
                     color: "#000",
                     lineHeight: "normal",
                     display: "flex",
@@ -513,17 +513,17 @@ export default function Home() {
                   }}
                 >
                   <p style={{ margin: 0 }}>
-                    Hi. I'm an Informatics student at the University of Washington who
-                    believes play is fundamental to how we learn, build, and connect at
-                    every age. My friends know me for being a deep advocate for kids'
-                    books and shows like Bluey. I've always loved these pieces of media
-                    because they prove play isn’t just for early childhood. It’s the
-                    most intuitive way for adults to explore complex ideas and learn 
-                    without fear of breaking things.
+                    My friends know me for being a deep advocate for kids'
+                    books and shows like Bluey. 
                   </p>
                   <p style={{ margin: 0 }}>
-                    Because of this, I always strive to design by making mistakes early,
-                    poking at constraints, and sweating the tiny details that make
+                    It's because they prove play isn’t just for early childhood. It's 
+                    fundamental to how we learn, explore complex ideas, connect with others, 
+                    at every age, without fear of breaking things. 
+                  </p>
+                  <p style={{ margin: 0 }}>
+                    Because of this, I always want to design by making mistakes early 
+                    and sweating the tiny details that make
                     a product feel quietly delightful.
                   </p>
                   <img 
@@ -532,15 +532,16 @@ export default function Home() {
                     sweating the tiny details
                     poking at constraints" />
                   <p style={{ margin: 0 }}>
-                    That mindset drives everything I build: from designing playful
-                    experiences for DubHacks (the Pacific Northwest’s largest hackathon)
-                    and leading Figma at UW, to prototyping AI-powered learning tools
+                    I've stayed true to this by designing playful
+                    experiences for DubHacks (<em>the Pacific Northwest’s largest hackathon</em>)
+                    and leading Figma at UW, to working on an AI assistant app 
                     targeted towards ADHD college students at Maximal Learning and
-                    wiring up physical computing hardware. Above all, I love bringing an
-                    educator’s clarity, a founder’s systems thinking, and a commitment
-                    to inclusive, women- and minority- centered tech to every team I
-                    join.
+                    wiring up physical computing hardware. 
                   </p>
+                  {/* <p style={{ margin: 0 }}>
+                    Above all, I a commitment to inclusive, women- and minority- centered tech to every team I
+                    join.
+                  </p> */}
                 </div>
               </div>
 
@@ -564,103 +565,8 @@ export default function Home() {
             </div>
           </section>
 
-          {/* ── APPLE & CATERPILLAR ──────────────────────────────── */}
-          <section
-            aria-labelledby="apple-caterpillar-title"
-            className="relative flex items-center justify-center w-full overflow-hidden"
-            style={{ minHeight: 460, padding: "64px 16px" }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/about-behind-apple-caterpillar.svg"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-1/2 w-[min(58vw,520px)] -translate-y-1/2"
-            />
-            <div
-              className="relative z-10 w-full max-w-[590px] border-[12px] border-white p-6 md:p-8 md:translate-x-32"
-              style={{ background: "#ffdf8b" }}
-            >
-              <h2
-                id="apple-caterpillar-title"
-                data-cursor="text-large"
-                style={{
-                  fontFamily: "var(--font-primary)",
-                  fontWeight: "var(--weight-bold)",
-                  fontSize: "var(--text-xl)",
-                  color: "#000",
-                  lineHeight: "var(--leading-snug)",
-                  margin: "0 0 16px",
-                }}
-              >
-                <em>Why the apple &amp; caterpillar?</em>
-              </h2>
-              <div
-                data-cursor="text-regular"
-                className="flex flex-col"
-                style={{
-                  gap: 12,
-                  fontFamily: "var(--font-primary)",
-                  fontWeight: "var(--weight-regular)",
-                  fontSize: "var(--text-md)",
-                  color: "#000",
-                  lineHeight: "var(--leading-body)",
-                }}
-              >
-                <p style={{ margin: 0 }}>
-                  My portfolio is a love letter to The Very Hungry Caterpillar. I wear this green scarf + red sweater combo pretty often. One day, my friend said to me, “Ariana, you look like the hungry caterpillar!” It&apos;s now becoming my brand, and I think it&apos;s perfectly fitting. It&apos;s one of my most nostalgic childhood picture books, and a reminder that great products grow through curiosity and iteration. Look closely at the apple sticker, too: the Chinese characters are my Chinese name.
-                </p>
-                <p style={{ margin: 0 }}>
-                  It&apos;s a small nod to my heritage :), something I try to honor in my work and life as much as possible.
-                </p>
-              </div>
-            </div>
-          </section>
-          
-          {/* ── LOGO STRIP ───────────────────────────────────────── */}
-          <section
-            className="flex flex-col items-start w-full overflow-hidden"
-            style={{ padding: 128 }}
-          >
-            <div className="overflow-hidden w-full">
-              <div
-                className="flex items-center shrink-0"
-                style={{
-                  width: "max-content",
-                  height: 28,
-                  animation: "marquee 30s linear infinite",
-                }}
-              >
-                {[0, 1].map((group) => (
-                  <div
-                    className="flex items-center shrink-0"
-                    key={group}
-                    aria-hidden={group === 1}
-                    style={{ gap: 64, paddingRight: 64 }}
-                  >
-                    {LOGOS.map(({ name, src }, i) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={`${group}-${i}`}
-                        src={src}
-                        alt={group === 0 ? name : ""}
-                        style={{
-                          height: 24,
-                          width: "auto",
-                          opacity: 1,
-                          userSelect: "none",
-                        }}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ── SKILLS / LOVES ───────────────────────────────────── */}
-          <section className="flex flex-col items-start w-full gap-16" style={{ padding: 128 }}>
-            {/* ── SKILLS ───────────────────────────────────────────── */}
+          {/* ── SKILLS ───────────────────────────────────── */}
+          <section className="flex flex-col items-start w-full gap-16" style={{ padding: '32px 128px' }}>
             <div
               className="flex flex-col items-start w-full"
               style={{
@@ -669,14 +575,11 @@ export default function Home() {
                 margin: "0 auto",
               }}
             >
-              <div
-                className="flex flex-col md:flex-row flex-1 min-w-0 w-full"
-                style={{ gap: 32 }}
-              >
+              <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
                 {/* practices / toolkit grid */}
                 <div
                   data-cursor="text-regular"
-                  className="w-full md:w-[299px] shrink-0"
+                  className="w-full min-w-0"
                   style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
@@ -741,127 +644,232 @@ export default function Home() {
                     </Fragment>
                   ))}
                 </div>
+                <div className="relative w-full min-w-0" style={{ aspectRatio: "3498 / 1757" }}>
+                    <Image
+                      src="/svg/stack-apps-stacked.svg"
+                      alt="Stack of apps and tools I use"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 66vw"
+                      className="object-contain"
+                    />
+                </div>
               </div>
             </div>
-            {/* ── LOVES ───────────────────────────────────────────── */}
-            <section
-              className="flex flex-col items-start w-full"
+          </section>
+
+          {/* ── APPLE & CATERPILLAR ──────────────────────────────── */}
+          <section
+            aria-labelledby="apple-caterpillar-title"
+            className="relative flex items-center justify-center w-full overflow-hidden"
+            style={{ minHeight: 460, padding: "64px 16px" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/about-behind-apple-caterpillar.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-1/2 w-[min(58vw,520px)] -translate-y-1/2"
+            />
+            <div
+              className="relative z-10 w-full max-w-[590px] border-[12px] border-white p-6 md:p-8 md:translate-x-32"
+              style={{ background: "#ffdf8b" }}
             >
-              <div
-                className="flex flex-col md:flex-row w-full gap-8"
+              <h2
+                id="apple-caterpillar-title"
+                data-cursor="text-large"
                 style={{
-                  maxWidth: "var(--max-width-content)",
-                  width: "100%",
-                  margin: "0 auto",
+                  fontFamily: "var(--font-primary)",
+                  fontWeight: "var(--weight-bold)",
+                  fontSize: "var(--text-xl)",
+                  color: "#000",
+                  lineHeight: "var(--leading-snug)",
+                  margin: "0 0 16px",
                 }}
               >
-
-                {/* left: media collage */}
-                <div className="w-full md:min-w-2/3">
-                  <div className="relative h-[470px] w-full md:h-[520px]">
-                    {Object.entries(LOVE_PHOTOS).flatMap(([love, files]) =>
-                      files.map((file, i) => {
-                        const offset = photoOffsets[file] ?? { x: 0, y: 0 };
-                        const layout = LOVE_PHOTO_LAYOUT[file];
-
-                        return (
-                          <div
-                            key={`${love}-${file}`}
-                            className={`absolute select-none ${draggingPhoto === file ? "cursor-grabbing" : "cursor-grab"}`}
-                            style={{
-                              left: `${layout.left}%`,
-                              top: `${layout.top}%`,
-                              width: `${layout.width}%`,
-                              zIndex: draggingPhoto === file ? 50 : i + 1,
-                              transform: `translate(${offset.x}px, ${offset.y}px) rotate(${layout.rotate}deg)`,
-                              touchAction: "none",
-                            }}
-                            onPointerDown={(event) => {
-                              event.currentTarget.setPointerCapture(event.pointerId);
-                              photoDrag.current = { file, x: event.clientX, y: event.clientY, offsetX: offset.x, offsetY: offset.y };
-                              setDraggingPhoto(file);
-                            }}
-                            onPointerMove={(event) => {
-                              const drag = photoDrag.current;
-                              if (!drag || drag.file !== file) return;
-                              setPhotoOffsets((current) => ({
-                                ...current,
-                                [file]: { x: drag.offsetX + event.clientX - drag.x, y: drag.offsetY + event.clientY - drag.y },
-                              }));
-                            }}
-                            onPointerUp={() => {
-                              photoDrag.current = null;
-                              setDraggingPhoto(null);
-                            }}
-                            onPointerCancel={() => {
-                              photoDrag.current = null;
-                              setDraggingPhoto(null);
-                            }}
-                          >
-                            <Image
-                              src={`/for-portfolio-about/${file}`}
-                              alt={file.replace(/[-.].*/, "").replaceAll("-", " ")}
-                              width={LOVE_PHOTO_DIMENSIONS[file][0]}
-                              height={LOVE_PHOTO_DIMENSIONS[file][1]}
-                              draggable={false}
-                              className="block h-auto w-full pointer-events-none shadow-lg"
-                            />
-                          </div>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
-
-                {/* right: loves */}
-                <div
-                  className="w-full md:w-1/3"
-                  style={{ gap: 32 }}
-                >
-
-                  {/* loves */}
-                  <div
-                    data-cursor="text-regular"
-                    className="flex flex-col w-full md:w-[145px] shrink-0"
-                    style={{ gap: 16 }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "var(--text-xxs)",
-                        color: "rgba(0,0,0,0.5)",
-                        textTransform: "uppercase",
-                        letterSpacing: "var(--tracking-wider)",
-                        lineHeight: "var(--leading-snug)",
-                      }}
-                    >
-                      Loves
-                    </span>
-                    <div
-                      className="flex flex-col gap-1"
-                      style={{
-                        fontFamily: "var(--font-primary)",
-                        fontWeight: "var(--weight-regular)",
-                        fontSize: "var(--text-md)",
-                        color: "#000",
-                        lineHeight: "var(--leading-snug)",
-                      }}
-                    >
-                      {LOVES.map((item) => (
-                        <span
-                          key={item}
-                          tabIndex={0}
-                          className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
+                <em>Why the apple &amp; caterpillar?</em>
+              </h2>
+              <div
+                data-cursor="text-regular"
+                className="flex flex-col"
+                style={{
+                  gap: 12,
+                  fontFamily: "var(--font-primary)",
+                  fontWeight: "var(--weight-regular)",
+                  fontSize: "var(--text-md)",
+                  color: "#000",
+                  lineHeight: "var(--leading-body)",
+                }}
+              >
+                <p style={{ margin: 0 }}>
+                  My portfolio is a love letter to The Very Hungry Caterpillar. I wear this green scarf + red sweater combo pretty often. One day, my friend said to me, “Ariana, you look like the hungry caterpillar!” It&apos;s now becoming my brand, and I think it&apos;s perfectly fitting. It&apos;s one of my most nostalgic childhood picture books, and a reminder that great products grow through curiosity and iteration. Look closely at the apple sticker, too: the Chinese characters are my Chinese name.
+                </p>
+                <p style={{ margin: 0 }}>
+                  It&apos;s a small nod to my heritage :), something I try to honor in my work and life as much as possible.
+                </p>
               </div>
-            </section>
+            </div>
+          </section>
+          
+          {/* ── LOGO STRIP ───────────────────────────────────────── */}
+          {/* <section
+            className="flex flex-col items-start w-full overflow-hidden"
+            style={{ padding: 128 }}
+          >
+            <div className="overflow-hidden w-full">
+              <div
+                className="flex items-center shrink-0"
+                style={{
+                  width: "max-content",
+                  height: 28,
+                  animation: "marquee 30s linear infinite",
+                }}
+              >
+                {[0, 1].map((group) => (
+                  <div
+                    className="flex items-center shrink-0"
+                    key={group}
+                    aria-hidden={group === 1}
+                    style={{ gap: 64, paddingRight: 64 }}
+                  >
+                    {LOGOS.map(({ name, src }, i) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={`${group}-${i}`}
+                        src={src}
+                        alt={group === 0 ? name : ""}
+                        style={{
+                          height: 24,
+                          width: "auto",
+                          opacity: 1,
+                          userSelect: "none",
+                        }}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section> */}
+
+          {/* ── LOVES ───────────────────────────────────────────── */}
+          <section
+            className="flex flex-col items-start w-full"
+            style={{ padding: 128 }}
+          >
+            <div
+              className="flex flex-col md:flex-row w-full gap-8"
+              style={{
+                maxWidth: "var(--max-width-content)",
+                width: "100%",
+                margin: "0 auto",
+              }}
+            >
+
+              {/* left: media collage */}
+              <div className="w-full md:min-w-2/3">
+                <div className="relative h-[470px] w-full md:h-[520px]">
+                  {Object.entries(LOVE_PHOTOS).flatMap(([love, files]) =>
+                    files.map((file, i) => {
+                      const offset = photoOffsets[file] ?? { x: 0, y: 0 };
+                      const layout = LOVE_PHOTO_LAYOUT[file];
+
+                      return (
+                        <div
+                          key={`${love}-${file}`}
+                          className={`absolute select-none ${draggingPhoto === file ? "cursor-grabbing" : "cursor-grab"}`}
+                          style={{
+                            left: `${layout.left}%`,
+                            top: `${layout.top}%`,
+                            width: `${layout.width}%`,
+                            zIndex: draggingPhoto === file ? 50 : i + 1,
+                            transform: `translate(${offset.x}px, ${offset.y}px) rotate(${layout.rotate}deg)`,
+                            touchAction: "none",
+                          }}
+                          onPointerDown={(event) => {
+                            event.currentTarget.setPointerCapture(event.pointerId);
+                            photoDrag.current = { file, x: event.clientX, y: event.clientY, offsetX: offset.x, offsetY: offset.y };
+                            setDraggingPhoto(file);
+                          }}
+                          onPointerMove={(event) => {
+                            const drag = photoDrag.current;
+                            if (!drag || drag.file !== file) return;
+                            setPhotoOffsets((current) => ({
+                              ...current,
+                              [file]: { x: drag.offsetX + event.clientX - drag.x, y: drag.offsetY + event.clientY - drag.y },
+                            }));
+                          }}
+                          onPointerUp={() => {
+                            photoDrag.current = null;
+                            setDraggingPhoto(null);
+                          }}
+                          onPointerCancel={() => {
+                            photoDrag.current = null;
+                            setDraggingPhoto(null);
+                          }}
+                        >
+                          <Image
+                            src={`/for-portfolio-about/${file}`}
+                            alt={file.replace(/[-.].*/, "").replaceAll("-", " ")}
+                            width={LOVE_PHOTO_DIMENSIONS[file][0]}
+                            height={LOVE_PHOTO_DIMENSIONS[file][1]}
+                            draggable={false}
+                            className="block h-auto w-full pointer-events-none shadow-lg"
+                          />
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+
+              {/* right: loves */}
+              <div
+                className="w-full md:w-1/3"
+                style={{ gap: 32 }}
+              >
+
+                {/* loves */}
+                <div
+                  data-cursor="text-regular"
+                  className="flex flex-col w-full md:w-[145px] shrink-0"
+                  style={{ gap: 16 }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "var(--text-xxs)",
+                      color: "rgba(0,0,0,0.5)",
+                      textTransform: "uppercase",
+                      letterSpacing: "var(--tracking-wider)",
+                      lineHeight: "var(--leading-snug)",
+                    }}
+                  >
+                    Loves
+                  </span>
+                  <div
+                    className="flex flex-col gap-1"
+                    style={{
+                      fontFamily: "var(--font-primary)",
+                      fontWeight: "var(--weight-regular)",
+                      fontSize: "var(--text-md)",
+                      color: "#000",
+                      lineHeight: "var(--leading-snug)",
+                    }}
+                  >
+                    {LOVES.map((item) => (
+                      <span
+                        key={item}
+                        tabIndex={0}
+                        className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </section>
         </main>
 

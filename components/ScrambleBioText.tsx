@@ -50,13 +50,13 @@ export default function ScrambleBioText() {
         once: true,
         onEnter: () => {
           timeline = gsap.timeline({
-            delay: INTRO_REVEAL_DELAY + 0.3,
+            delay: INTRO_REVEAL_DELAY,
           });
 
           timeline.to(details, {
             y: 0,
             autoAlpha: 1,
-            duration: 0.6,
+            duration: 0.3,
             ease: "circ.out",
           });
 
