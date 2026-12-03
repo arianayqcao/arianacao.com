@@ -519,25 +519,16 @@ export default function Home() {
                   <p style={{ margin: 0 }}>
                     It's because they prove play isn’t just for early childhood. It's 
                     fundamental to how we learn, explore complex ideas, connect with others, 
-                    at every age, without fear of breaking things. 
+                    at every age, without fear of breaking things. Because of this, I always want to design by:
                   </p>
                   <p style={{ margin: 0 }}>
-                    Because of this, I always want to design by making mistakes early 
-                    and sweating the tiny details that make
-                    a product feel quietly delightful.
+                    
                   </p>
                   <img 
                     src="strive-to-design-post-its.svg" 
                     alt="post-it notes with making mistakes early 
                     sweating the tiny details
                     poking at constraints" />
-                  <p style={{ margin: 0 }}>
-                    I've stayed true to this by designing playful
-                    experiences for DubHacks (<em>the Pacific Northwest’s largest hackathon</em>)
-                    and leading Figma at UW, to working on an AI assistant app 
-                    targeted towards ADHD college students at Maximal Learning and
-                    wiring up physical computing hardware. 
-                  </p>
                   {/* <p style={{ margin: 0 }}>
                     Above all, I a commitment to inclusive, women- and minority- centered tech to every team I
                     join.
@@ -563,6 +554,24 @@ export default function Home() {
                 </div>
               </div>
             </div>
+
+            {/* <div>
+              <p style={{ 
+                margin: 0,
+                fontFamily: "var(--font-primary)",
+                fontWeight: "var(--weight-regular)",
+                fontSize: "var(--text-sm)",
+                color: "#000",
+                lineHeight: "normal",
+              }}
+              >
+                I've stayed true to this by designing playful
+                experiences for DubHacks (<em>the Pacific Northwest’s largest hackathon</em>)
+                and leading Figma at UW, to working on an AI assistant app 
+                targeted towards ADHD college students at Maximal Learning and
+                wiring up physical computing hardware. 
+              </p>
+            </div> */}
           </section>
 
           {/* ── SKILLS ───────────────────────────────────── */}
@@ -658,12 +667,11 @@ export default function Home() {
           </section>
 
           {/* ── APPLE & CATERPILLAR ──────────────────────────────── */}
-          <section
+          {/* <section
             aria-labelledby="apple-caterpillar-title"
             className="relative flex items-center justify-center w-full overflow-hidden"
             style={{ minHeight: 460, padding: "64px 16px" }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/about-behind-apple-caterpillar.svg"
               alt=""
@@ -708,7 +716,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </section>
+          </section> */}
           
           {/* ── LOGO STRIP ───────────────────────────────────────── */}
           {/* <section
