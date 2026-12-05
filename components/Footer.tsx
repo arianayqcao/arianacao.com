@@ -89,6 +89,7 @@ export default function Footer() {
                 </span>
                 {[
                   { label: "linkedin", href: "https://www.linkedin.com/in/ariana-yq-cao/" },
+                  { label: "twitter", href: "https://x.com/arianayqcao" },
                   { label: "resume", href: "/resume" },
                   { label: "email", href: null },
                 ].map(({ label, href }) =>
