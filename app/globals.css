@@ -71,8 +71,9 @@ html.custom-cursor-active * {
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .home-case-studies {
-    padding-bottom: clamp(64px, 14dvh, 120px);
+  .home-case-studies::after {
+    content: "";
+    flex: 0 0 clamp(64px, 14dvh, 120px);
   }
 
   .home-case-studies-grid {
