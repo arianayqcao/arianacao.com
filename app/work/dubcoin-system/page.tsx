@@ -33,10 +33,10 @@ const impact = [
 const stats = [
   {
     value: "~3 hrs",
-    label: "spent on prize redemption in 2024—more than 8% of the 36-hour hackathon",
+    label: "of a 36-hour hackathon spent on prize redemption in 2024",
   },
   {
-    value: "5–7",
+    value: "Five",
     label: "staff members editing the same Excel sheet at once",
   },
   {
@@ -49,7 +49,7 @@ type Decision = {
   title: string;
   body: string;
   painPoint: string;
-  media: { src: string; alt: string }[];
+  media: { src: string; alt: string; viewportHeight?: boolean }[];
 };
 
 const GIF_DIR = "/images/DubCoin/final-solution-gifs";
@@ -100,6 +100,7 @@ const DECISIONS: Decision[] = [
       {
         src: `${GIF_DIR}/rough-final-solution-mobile-scan-qr-code.gif`,
         alt: "Staff scanning a hacker’s QR code on mobile",
+        viewportHeight: true,
       },
     ],
   },
@@ -539,13 +540,21 @@ export default function DubcoinSystemPage() {
                 </li>
               </ul>
 
-              <Media
-                width={1715}
-                height={870}
-                src="/images/DubCoin/dh26-day-of-dubcoin-redemption.gif"
-                alt="Staff redeeming prizes at the 2025 DubHacks hackathon"
-                caption="Real life staff flow redeeming DubCoins from line of hackers."
-              />
+              <figure className="case-study-media">
+                <video
+                  src="/images/DubCoin/dh26-day-of-dubcoin-redemption.mp4"
+                  aria-label="Staff redeeming prizes at the 2025 DubHacks hackathon"
+                  width={1280}
+                  height={720}
+                  className="block h-auto w-full"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                />
+                <figcaption>Real life staff flow redeeming DubCoins from line of hackers.</figcaption>
+              </figure>
               <h3>Two takeaways</h3>
 
               <p>
@@ -574,7 +583,13 @@ export default function DubcoinSystemPage() {
                 <div className="case-study-decision" key={d.title}>
                   <div className="case-study-decision-media">
                     {d.media.map((m) => (
-                      <img key={m.src} src={m.src} alt={m.alt} loading="lazy" />
+                      <img
+                        key={m.src}
+                        src={m.src}
+                        alt={m.alt}
+                        loading="lazy"
+                        className={m.viewportHeight ? "case-study-viewport-gif" : undefined}
+                      />
                     ))}
                   </div>
                   <div className="case-study-decision-text">

@@ -288,7 +288,7 @@ html.custom-cursor-active * {
 }
 
 .case-study-page #final-solution .case-study-prose .case-study-addresses-label {
-  color: var(--color-pink-500);
+  color: #F63690;
 }
 
 .case-study-page #final-solution .case-study-decision,
@@ -569,6 +569,17 @@ html.custom-cursor-active * {
   width: 100%;
   height: auto;
   display: block;
+}
+
+@media (width > 760px) {
+  .case-study-page .case-study-decision-media .case-study-viewport-gif {
+    flex: 0 1 auto;
+    width: auto;
+    height: 100dvh;
+    margin-inline-start: auto;
+    object-fit: contain;
+    object-position: right top;
+  }
 }
 
 .case-study-page .case-study-decision-num,
