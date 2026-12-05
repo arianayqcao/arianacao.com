@@ -270,57 +270,56 @@ const LOVES = [
 ];
 
 const LOVE_PHOTOS: Record<string, string[]> = {
-  "Stardew Valley": ["stardew-valley.png"],
+  "Stardew Valley": ["stardew-valley.webp"],
   "coloring books": [
-    "farmers-market-coloring-book.jpg",
+    "farmers-market-coloring-book.webp",
   ],
-  Minato: ["minato.jpg"],
-  "Paint the Town": ["paint-the-town.gif"],
-  "live theatre": ["anything-goes.jpg", "pnb-curtain.jpg"],
+  Minato: ["minato.webp"],
+  "Paint the Town": ["paint-the-town.webp"],
+  "live theatre": ["anything-goes.webp", "pnb-curtain.webp"],
   "candid photos": [
-    "jonny-xian.jpg",
-    "meiyao-ballet-candid.jpg",
-    "the-cut-candid.JPG",
+    "jonny-xian.webp",
+    "meiyao-ballet-candid.webp",
+    "the-cut-candid.webp",
   ],
   photography: [
-    "anjelina-scarf-yellow.jpeg",
-    "anjelina-telephone-booth.jpeg",
-    "lauren-grad.JPG",
+    "anjelina-scarf-yellow.webp",
+    "anjelina-telephone-booth.webp",
+    "lauren-grad.webp",
   ],
-  "physical computing": ["hello-world-venmo-arduino.gif"],
+  "physical computing": ["hello-world-venmo-arduino.webp"],
 };
 
 const LOVE_PHOTO_DIMENSIONS: Record<string, [number, number]> = {
-  "stardew-valley.png": [1500, 844],
-  "blanket-coloring-book.jpg": [2268, 4032],
-  "farmers-market-coloring-book.jpg": [2268, 2979],
-  "minato.jpg": [2268, 4032],
-  "paint-the-town.gif": [400, 711],
-  "anything-goes.jpg": [2268, 4032],
-  "pnb-curtain.jpg": [3072, 3599],
-  "jonny-xian.jpg": [4032, 3024],
-  "meiyao-ballet-candid.jpg": [3648, 2736],
-  "the-cut-candid.JPG": [3872, 2592],
-  "anjelina-scarf-yellow.jpeg": [806, 1208],
-  "anjelina-telephone-booth.jpeg": [806, 538],
-  "lauren-grad.JPG": [3648, 2736],
-  "hello-world-venmo-arduino.gif": [400, 711],
+  "stardew-valley.webp": [1500, 844],
+  "farmers-market-coloring-book.webp": [2268, 2979],
+  "minato.webp": [2268, 4032],
+  "paint-the-town.webp": [400, 711],
+  "anything-goes.webp": [2268, 4032],
+  "pnb-curtain.webp": [3072, 3599],
+  "jonny-xian.webp": [4032, 3024],
+  "meiyao-ballet-candid.webp": [3648, 2736],
+  "the-cut-candid.webp": [3872, 2592],
+  "anjelina-scarf-yellow.webp": [806, 1208],
+  "anjelina-telephone-booth.webp": [806, 538],
+  "lauren-grad.webp": [3648, 2736],
+  "hello-world-venmo-arduino.webp": [400, 711],
 };
 
 const LOVE_PHOTO_LAYOUT: Record<string, { left: number; top: number; width: number; rotate: number }> = {
-  "stardew-valley.png": { left: 57, top: 4, width: 27, rotate: 1 },
-  "farmers-market-coloring-book.jpg": { left: 80, top: 20, width: 17, rotate: -2 },
-  "minato.jpg": { left: 69, top: 40, width: 17, rotate: 2 },
-  "paint-the-town.gif": { left: 37, top: 66, width: 13, rotate: 1 },
-  "anything-goes.jpg": { left: 8, top: 50, width: 17, rotate: -1 },
-  "pnb-curtain.jpg": { left: 34, top: 48, width: 18, rotate: 1 },
-  "jonny-xian.jpg": { left: 17, top: 17, width: 27, rotate: -2 },
-  "meiyao-ballet-candid.jpg": { left: 45, top: 26, width: 29, rotate: 1 },
-  "the-cut-candid.JPG": { left: 52, top: 58, width: 25, rotate: -1 },
-  "anjelina-scarf-yellow.jpeg": { left: 79, top: 52, width: 15, rotate: 2 },
-  "anjelina-telephone-booth.jpeg": { left: 3, top: 31, width: 17, rotate: 1 },
-  "lauren-grad.JPG": { left: 63, top: 76, width: 25, rotate: -2 },
-  "hello-world-venmo-arduino.gif": { left: 21, top: 66, width: 13, rotate: -1 },
+  "stardew-valley.webp": { left: 57, top: 4, width: 27, rotate: 1 },
+  "farmers-market-coloring-book.webp": { left: 80, top: 20, width: 17, rotate: -2 },
+  "minato.webp": { left: 69, top: 40, width: 17, rotate: 2 },
+  "paint-the-town.webp": { left: 37, top: 66, width: 13, rotate: 1 },
+  "anything-goes.webp": { left: 8, top: 50, width: 17, rotate: -1 },
+  "pnb-curtain.webp": { left: 34, top: 48, width: 18, rotate: 1 },
+  "jonny-xian.webp": { left: 17, top: 17, width: 27, rotate: -2 },
+  "meiyao-ballet-candid.webp": { left: 45, top: 26, width: 29, rotate: 1 },
+  "the-cut-candid.webp": { left: 52, top: 58, width: 25, rotate: -1 },
+  "anjelina-scarf-yellow.webp": { left: 79, top: 52, width: 15, rotate: 2 },
+  "anjelina-telephone-booth.webp": { left: 3, top: 31, width: 17, rotate: 1 },
+  "lauren-grad.webp": { left: 63, top: 76, width: 25, rotate: -2 },
+  "hello-world-venmo-arduino.webp": { left: 21, top: 66, width: 13, rotate: -1 },
 };
 
 /* ─── page ──────────────────────────────────────────────────────── */
@@ -849,6 +848,7 @@ export default function Home() {
                         >
                           <Image
                             src={`/for-portfolio-about/${file}`}
+                            unoptimized
                             alt={file.replace(/[-.].*/, "").replaceAll("-", " ")}
                             width={LOVE_PHOTO_DIMENSIONS[file][0]}
                             height={LOVE_PHOTO_DIMENSIONS[file][1]}
