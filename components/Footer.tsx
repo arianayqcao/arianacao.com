@@ -73,7 +73,7 @@ export default function Footer() {
             </div>
 
             {/* bottom: link columns */}
-            <div className="flex items-center shrink-0" style={{ gap: "var(--space-8)" }}>
+            <div className="flex items-start shrink-0" style={{ gap: "var(--space-8)" }}>
               {/* say hi */}
               <div className="flex flex-col" style={{ gap: "var(--space-2)", width: 145 }}>
                 <span
@@ -136,7 +136,7 @@ export default function Footer() {
                 )}
               </div>
 
-              {/* page */}
+              page
               <div className="flex flex-col" style={{ gap: "var(--space-2)", width: 145 }}>
                 <span
                   style={{
