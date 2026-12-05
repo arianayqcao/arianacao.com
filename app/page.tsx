@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import IntroOverlay from "@/components/IntroOverlay";
@@ -42,7 +42,7 @@ function FeaturedCoverCard({
   const [isHovering, setIsHovering] = useState(false);
   const comingSoon = card.cursor === "coming-soon";
 
-  const className = `group relative block overflow-hidden rounded w-full ${
+  const className = `group relative block overflow-hidden media-clip w-full ${
     card.heightPx ? "" : "case-study-card"
   } ${gridClassName}`;
   const style = {
@@ -317,6 +317,18 @@ export default function Home() {
   const [photoOffsets, setPhotoOffsets] = useState<Record<string, { x: number; y: number }>>({});
   const [draggingPhoto, setDraggingPhoto] = useState<string | null>(null);
   const photoDrag = useRef<{ file: string; x: number; y: number; offsetX: number; offsetY: number } | null>(null);
+  const caseStudyGrid = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const grid = caseStudyGrid.current;
+    if (!grid) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      grid.style.setProperty("--featured-grid-height", `${entry.contentRect.height}px`);
+    });
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -385,7 +397,7 @@ export default function Home() {
             style={{ paddingInline: "var(--space-4)", paddingTop: "var(--space-4)" }}
           >
             <div
-              className="flex flex-col flex-1 min-w-0"
+              className="home-case-studies flex flex-col flex-1 min-w-0"
               style={{
                 gap: "var(--space-4)",
                 maxWidth: "var(--max-width-content)",
@@ -394,7 +406,8 @@ export default function Home() {
               }}
             >
               <div
-                className="grid grid-cols-1 md:grid-cols-2 w-full"
+                ref={caseStudyGrid}
+                className="home-case-studies-grid grid grid-cols-1 md:grid-cols-2 w-full"
                 style={{ gap: "var(--space-4)" }}
               >
                 <FeaturedCoverCard
@@ -540,7 +553,7 @@ export default function Home() {
               {/* photo */}
               <div className="flex flex-col gap-4 flex-[2]">
                 <div
-                  className="relative overflow-hidden rounded-sm w-full"
+                  className="relative overflow-hidden w-full"
                   style={{ aspectRatio: "3 / 2" }}
                 >
                   <Image

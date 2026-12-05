@@ -100,7 +100,7 @@ export default function AboutPage() {
 
             {/* ── mobile-only: hero portrait ── */}
             <div
-              className="md:hidden relative w-full rounded-[var(--radius-md)] overflow-hidden shrink-0"
+              className="md:hidden relative w-full overflow-hidden shrink-0"
               style={{ aspectRatio: "346 / 448" }}
             >
               <Image
@@ -114,7 +114,7 @@ export default function AboutPage() {
 
             {/* ── mobile-only: 2-up photos ── */}
             <div className="md:hidden flex gap-4 h-[238px] shrink-0">
-              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
+              <div className="flex-1 relative overflow-hidden">
                 <Image
                   src="/images/about/ariana_sitting_in_plane_sideways.JPG"
                   alt="Ariana sitting in plane sideways"
@@ -122,7 +122,7 @@ export default function AboutPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
+              <div className="flex-1 relative overflow-hidden">
                 <Image
                   src="/images/lilies.png"
                   alt="Lilies"
@@ -259,7 +259,7 @@ export default function AboutPage() {
             </div>
 
             {/* ── desktop-only: center portrait ── */}
-            <div className="hidden md:block flex-1 relative rounded-[var(--radius-sm)] overflow-hidden self-stretch">
+            <div className="hidden md:block flex-1 relative overflow-hidden self-stretch">
               <Image
                 src="/images/ariana-holding-flowers.png"
                 alt="Ariana holding flowers"
@@ -271,7 +271,7 @@ export default function AboutPage() {
 
             {/* ── desktop-only: right column (2 photos stacked) ── */}
             <div className="hidden md:flex flex-1 flex-col gap-4 self-stretch">
-              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
+              <div className="flex-1 relative overflow-hidden">
                 <Image
                   src="/images/about/ariana_sitting_in_plane_sideways.JPG"
                   alt="Ariana sitting in plane sideways"
@@ -279,7 +279,7 @@ export default function AboutPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
+              <div className="flex-1 relative overflow-hidden">
                 <Image
                   src="/images/lilies.png"
                   alt="Lilies"
@@ -328,7 +328,7 @@ export default function AboutPage() {
                   {row.images.map((img, imgIdx) => (
                     <div
                       key={imgIdx}
-                      className="relative rounded-[2px] md:rounded-[var(--radius-sm)] overflow-hidden"
+                      className="relative overflow-hidden"
                       style={{ flex: img.flex }}
                     >
                       <Image
@@ -383,7 +383,6 @@ export default function AboutPage() {
                     height="152"
                     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                     loading="lazy"
-                    className="rounded-xl"
                     title={`${track.title} by ${track.artist} on Spotify`}
                   />
                 </div>

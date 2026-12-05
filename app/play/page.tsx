@@ -167,7 +167,7 @@ const PLAY_COLUMNS: PlayItem[][] = PLAY_COLUMN_IDS.map((columnIds) =>
 function PlayCardMedia({ title, media, overlayPlayIcon }: { title: string; media: PlayMedia; overlayPlayIcon?: boolean }) {
   if (media.kind === "grid3") {
     return (
-      <div className="flex w-full overflow-hidden rounded-sm">
+      <div className="flex w-full overflow-hidden media-clip">
         {media.src.map((src, i) => (
           <div key={src} className="relative w-1/3 shrink-0" style={{ aspectRatio: media.aspect }}>
             <Image src={src} alt={`${title} — photo ${i + 1} of ${media.src.length}`} fill sizes="(max-width: 768px) 33vw, 11vw" className="object-cover" />
@@ -178,7 +178,7 @@ function PlayCardMedia({ title, media, overlayPlayIcon }: { title: string; media
   }
 
   return (
-    <div className="relative w-full overflow-hidden rounded-sm" style={{ aspectRatio: media.aspect }}>
+    <div className="relative w-full overflow-hidden media-clip" style={{ aspectRatio: media.aspect }}>
       {media.kind === "video" && media.videoType === "youtube" ? (
         <iframe
           src={media.src}

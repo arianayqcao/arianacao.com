@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+:where(img, video, iframe, canvas),
+.media-clip {
+  border-radius: min(4px, 2.5%) / min(4px, 2.5%);
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -62,6 +67,21 @@ html.custom-cursor-active * {
 @media (min-width: 768px) {
   .case-study-card {
     aspect-ratio: var(--card-aspect-desktop, 1 / 1);
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .home-case-studies {
+    padding-bottom: clamp(64px, 14dvh, 120px);
+  }
+
+  .home-case-studies-grid {
+    position: sticky;
+    /* On short screens, let the bottom of the cards come into view before pinning. */
+    top: min(
+      calc(var(--nav-height) + var(--space-4)),
+      calc(100dvh - var(--featured-grid-height) - var(--space-4))
+    );
   }
 }
 
