@@ -81,7 +81,7 @@ function FeaturedCoverCard({
       )}
 
       <div
-        className="absolute bottom-0 left-0 w-full flex flex-col"
+        className="absolute bottom-0 left-0 w-full flex flex-col select-text"
         style={{ padding: "var(--space-4)", gap: "var(--space-1)", background: card.gradient }}
       >
         <span
@@ -138,6 +138,18 @@ function FeaturedCoverCard({
   return (
     <Link
       href={card.href}
+      draggable={false}
+      onClick={(event) => {
+        const selection = window.getSelection();
+        if (
+          event.detail > 0 &&
+          selection &&
+          !selection.isCollapsed &&
+          selection.containsNode(event.currentTarget, true)
+        ) {
+          event.preventDefault();
+        }
+      }}
       data-cursor={card.cursor}
       className={className}
       style={style}
