@@ -493,7 +493,7 @@ export default function Home() {
 
           {/* ── ABOUT ────────────────────────────────────────────── */}
           <section
-            className="flex flex-col items-start w-full px-4 py-8 md:px-32"
+            className="flex flex-col items-start w-full px-4 pt-8 pb-12 md:px-32"
           >
             <div
               className="flex flex-col md:flex-row items-start w-full"
@@ -598,7 +598,7 @@ export default function Home() {
           </section>
 
           {/* ── SKILLS ───────────────────────────────────── */}
-          <section className="flex flex-col items-start w-full gap-16 px-4 py-8 md:px-32">
+          <section className="flex flex-col items-start w-full gap-16 bg-slate-50 px-4 py-8 md:px-32">
             <div
               className="flex flex-col items-start w-full"
               style={{
@@ -784,7 +784,7 @@ export default function Home() {
 
           {/* ── LOVES ───────────────────────────────────────────── */}
           <section
-            className="flex flex-col items-start w-full px-4 py-8 md:p-32"
+            className="flex flex-col items-start w-full bg-slate-50 px-4 py-8 md:p-32"
           >
             <div
               className="flex flex-col md:flex-row w-full gap-8"
