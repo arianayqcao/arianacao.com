@@ -549,7 +549,7 @@ export default function Home() {
                     
                   </p>
                   <Image 
-                    src="/images/strive-to-design-post-its.svg"
+                    src="/strive-to-design-post-its.svg"
                     alt="post-it notes with making mistakes early 
                     sweating the tiny details
                     poking at constraints"
