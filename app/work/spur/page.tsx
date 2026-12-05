@@ -199,8 +199,8 @@ function FeatureRow({ feature }: { feature: Feature }) {
     <div className="flex flex-col md:flex-row items-start justify-center w-full gap-6">
       <div className="flex flex-col shrink-0 w-full md:w-[276px] gap-2">
         <h4>{feature.title}</h4>
-        <p className="spur-feature-pain-point">Addresses: {feature.painPoint}</p>
         <p>{feature.description}</p>
+        <p><span className="case-study-addresses-label">Addresses:</span> {feature.painPoint}</p>
       </div>
       <div
         className="relative w-full md:flex-1 shrink-0 overflow-hidden flex items-center justify-center"

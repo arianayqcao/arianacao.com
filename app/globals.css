@@ -287,7 +287,7 @@ html.custom-cursor-active * {
   color: #b3b3b3;
 }
 
-.case-study-page #final-solution .case-study-prose .spur-feature-pain-point {
+.case-study-page #final-solution .case-study-prose .case-study-addresses-label {
   color: var(--color-pink-500);
 }
 

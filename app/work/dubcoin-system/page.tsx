@@ -48,6 +48,7 @@ const stats = [
 type Decision = {
   title: string;
   body: string;
+  painPoint: string;
   media: { src: string; alt: string }[];
 };
 
@@ -56,6 +57,7 @@ const GIF_DIR = "/images/DubCoin/final-solution-gifs";
 const DECISIONS: Decision[] = [
   {
     title: "Home is about information, not identity.",
+    painPoint: "Event essentials were hard to find on a profile-first home page.",
     body: "A live countdown, event schedule, DubCoin balance, and links to DevPost and the guide bring the day’s essentials forward. Before the event, Get Started guides hackers through the setup steps.",
     media: [
       {
@@ -66,6 +68,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "A sidebar makes the hub feel like a tool.",
+    painPoint: "Profile-focused navigation made event tools harder to find.",
     body: "The top navigation became a left sidebar, a familiar pattern for a dashboard. Connect remains available for hackers who want to browse profiles or find teammates.",
     media: [
       {
@@ -76,6 +79,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "Hackers can show a QR code or a username.",
+    painPoint: "QR codes were slow to scan in poor lighting.",
     body: "The mobile redeem screen offers a full-screen QR code for fast scanning, and the required Discord username in large monospaced type as a backup. Staff can read it across the table when a scan isn’t practical.",
     media: [
       {
@@ -90,6 +94,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "Staff can scan the code or type the name.",
+    painPoint: "Failed scans held up the prize line.",
     body: "Scanning a hacker’s QR code pulls up their account in one step. When a scan isn’t possible, staff can type the username instead. Both paths lead to the same confirmation, so redemption works the same way either way.",
     media: [
       {
@@ -100,6 +105,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "Search helps staff recognize the right person.",
+    painPoint: "Typos and partial names slowed account lookup.",
     body: "Fuzzy search results include username, real name, team, and balance, so a typo or half-remembered name still finds the right hacker. A slash shortcut opens search so staff can get to a person quickly.",
     media: [
       {
@@ -110,6 +116,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "A cart makes the transaction clear.",
+    painPoint: "Hackers had to work out which prizes they could afford.",
     body: "Balance, cart total, and remaining balance stay visible together. Unaffordable and out-of-stock prizes are clearly marked, and filter chips narrow the list to what can actually be redeemed.",
     media: [
       {
@@ -120,6 +127,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "Mistakes can be undone at the table.",
+    painPoint: "Correcting a redemption interrupted the checkout flow.",
     body: "“Recent at this table” lists the latest transactions so staff can reverse a mistake without leaving the screen.",
     media: [
       {
@@ -130,6 +138,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "Dark mode for a long event.",
+    painPoint: "Bright screens can be uncomfortable in a dim venue.",
     body: "The dashboard supports a dark theme built from the same system, so it stays readable for hackers and staff in a dim venue.",
     media: [
       {
@@ -140,6 +149,7 @@ const DECISIONS: Decision[] = [
   },
   {
     title: "A design system built with AI, directed by me.",
+    painPoint: "White text on brand pink had low contrast.",
     body: "Figr helped generate a starting system. I directed its colors, neutral surfaces, Work Sans typography, spacing, and components. Everyday buttons use near-black because white on brand pink reaches only 3.6:1 contrast; pink is reserved for emphasis.",
     media: [
       {
@@ -573,6 +583,7 @@ export default function DubcoinSystemPage() {
                     </span>
                     <h3>{d.title}</h3>
                     <p>{d.body}</p>
+                    <p><span className="case-study-addresses-label">Addresses:</span> {d.painPoint}</p>
                   </div>
                 </div>
               ))}
@@ -597,6 +608,7 @@ export default function DubcoinSystemPage() {
                       </span>
                       <h3>{d.title}</h3>
                       <p>{d.body}</p>
+                      <p><span className="case-study-addresses-label">Addresses:</span> {d.painPoint}</p>
                     </div>
                   </div>
                 ))}
