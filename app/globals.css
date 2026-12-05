@@ -97,7 +97,7 @@ html.custom-cursor-active * {
   --case-study-text-muted: #666;
   --case-study-text-tertiary: #777;
   --case-study-text-on-dark: #b3b3b3;
-  --case-study-panel-radius: 12px;
+  --case-study-panel-radius: var(--radius-sm);
   --case-study-sidebar-width: 199px;
   --case-study-header-height: var(--nav-height);
   display: flex;
@@ -351,10 +351,10 @@ html.custom-cursor-active * {
 .case-study-page .spur-award {
   width: fit-content;
   padding: var(--space-5) var(--space-6);
-  border: 1px solid #f0c5d9;
+  border: 1px solid var(--color-slate-200);
   border-radius: var(--case-study-panel-radius);
-  background: #fff4f9;
-  color: #59132f;
+  background: var(--color-slate-50);
+  color: var(--primitive-pure-black);
 }
 
 .case-study-page .spur-award strong {
