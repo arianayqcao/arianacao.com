@@ -153,7 +153,7 @@ export default function CustomCursor() {
           style={{
             fontFamily:    "var(--font-mono)",
             fontSize:      "var(--text-xs)",
-            lineHeight:    "16px",
+            lineHeight: "var(--line-height-nav)",
             color:         "var(--color-text)",
             textTransform: "uppercase",
             whiteSpace:    "nowrap",

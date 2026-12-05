@@ -98,15 +98,15 @@ export default function ScrambleBioText() {
         flexWrap: "wrap",
         justifyContent: "center",
         alignItems: "flex-start",
-        columnGap: 24,
-        rowGap: 4,
+        columnGap: "var(--space-6)",
+        rowGap: "var(--space-1)",
         width: "100%",
       }}
     >
       {bioDetails.map(({ logo, label, alt }) => (
         <div
           key={label}
-          style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}
+          style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexShrink: 0 }}
         >
           <img src={logo} alt={alt} width={16} height={16} />
           <p
@@ -115,7 +115,7 @@ export default function ScrambleBioText() {
             style={{
               fontFamily: "var(--font-mono)",
               fontSize: "var(--text-md)",
-              color: "rgba(0,0,0,0.7)",
+              color: "var(--color-text-dimmed)",
               lineHeight: "normal",
               letterSpacing: "0",
               margin: 0,

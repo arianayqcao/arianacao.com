@@ -16,7 +16,7 @@ export default function JumpNav({ links }: JumpNavProps) {
         <nav
           className="sticky z-50 bg-white w-full flex justify-center"
           style={{ 
-            top: 0, paddingTop: 16, paddingBottom: 16,
+            top: 0, paddingTop: "var(--space-4)", paddingBottom: "var(--space-4)",
             background: "rgba(255, 255, 255, 0.8)", 
             backdropFilter: "blur(8px)",
             WebkitBackdropFilter: "blur(8px)",
@@ -25,7 +25,7 @@ export default function JumpNav({ links }: JumpNavProps) {
         >
           <div
             className="flex items-center overflow-x-auto w-full"
-            style={{ maxWidth: 922, gap: 32, paddingInline: 16 }}
+            style={{ maxWidth: 922, gap: "var(--space-8)", paddingInline: "var(--space-4)" }}
           >
             {links.map(({ href, label }) => (
                 <NavLink key={href} href={href} label={label} />

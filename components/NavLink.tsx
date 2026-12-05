@@ -18,8 +18,8 @@ export default function NavLink({ href, label, className = "", style, ...rest }:
         fontSize: "var(--text-xs)",
         color: "var(--color-text)",
         textTransform: "uppercase",
-        letterSpacing: "1.2px",
-        lineHeight: "16.8px",
+        letterSpacing: "var(--tracking-nav-label)",
+        lineHeight: "var(--line-height-nav-label)",
         textDecoration: "none",
         ...style,
       }}

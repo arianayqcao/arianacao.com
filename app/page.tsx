@@ -56,19 +56,19 @@ function FeaturedCoverCard({
     !card.disableHoverTextChange && isHovering && card.textDark
       ? "rgba(255,255,255,0.5)"
       : card.textDark
-      ? "rgba(0,0,0,0.5)"
+      ? "var(--color-text-muted)"
       : "rgba(255,255,255,0.5)";
   const titleColor =
     !card.disableHoverTextChange && isHovering && card.textDark
-      ? "#fff"
+      ? "var(--primitive-white)"
       : card.textDark
       ? "var(--color-text)"
-      : "#fff";
+      : "var(--primitive-white)";
   const descriptionColor =
     !card.disableHoverTextChange && isHovering && card.textDark
       ? "rgba(255,255,255,0.7)"
       : card.textDark
-      ? "rgba(0,0,0,0.5)"
+      ? "var(--color-text-muted)"
       : "rgba(255,255,255,0.7)";
 
   const content = (
@@ -82,7 +82,7 @@ function FeaturedCoverCard({
 
       <div
         className="absolute bottom-0 left-0 w-full flex flex-col"
-        style={{ padding: 16, gap: 4, background: card.gradient }}
+        style={{ padding: "var(--space-4)", gap: "var(--space-1)", background: card.gradient }}
       >
         <span
           style={{
@@ -161,7 +161,7 @@ const SPUR_CARD: FeaturedCard = {
     "Creative inspiration is often saved impulsively, quickly forgotten, and turns into digital clutter. Won DFA Best Research-Driven Impact Award.",
   href: "/work/spur",
   cursor: "view-case-study",
-  bg: "#000",
+  bg: "var(--primitive-pure-black)",
   gradient: DARK_GRADIENT,
   aspectRatio: "1 / 1",
   textClearancePx: 190,
@@ -329,7 +329,6 @@ export default function Home() {
         {/* ══ MAIN ══════════════════════════════════════════════════ */}
         <main
           className="flex flex-col items-center w-full"
-          style={{ gap: "var(--space-0)" }}
         >
           {/* ── HERO ─────────────────────────────────────────────── */}
           <section
@@ -364,13 +363,13 @@ export default function Home() {
 
           <section
             className="flex flex-col items-center w-full"
-            style={{ padding: 16 }}
+            style={{ padding: "var(--space-4)" }}
           >
             <div
               className="flex flex-col w-full md:w-1/2"
               style={{
                 maxWidth: "var(--max-width-content)",
-                gap: 24,
+                gap: "var(--space-6)",
                 margin: "0 auto",
               }}
             >
@@ -383,12 +382,12 @@ export default function Home() {
           {/* ── CASE STUDIES ─────────────────────────────────────── */}
           <section
             className="flex items-start justify-center w-full pb-4 md:pb-32"
-            style={{ paddingInline: 16, paddingTop: 16 }}
+            style={{ paddingInline: "var(--space-4)", paddingTop: "var(--space-4)" }}
           >
             <div
               className="flex flex-col flex-1 min-w-0"
               style={{
-                gap: 16,
+                gap: "var(--space-4)",
                 maxWidth: "var(--max-width-content)",
                 width: "100%",
                 margin: "0 auto",
@@ -396,7 +395,7 @@ export default function Home() {
             >
               <div
                 className="grid grid-cols-1 md:grid-cols-2 w-full"
-                style={{ gap: 16 }}
+                style={{ gap: "var(--space-4)" }}
               >
                 <FeaturedCoverCard
                   card={SPUR_CARD}
@@ -474,7 +473,7 @@ export default function Home() {
             <div
               className="flex flex-col md:flex-row items-start w-full"
               style={{
-                gap: 16,
+                gap: "var(--space-4)",
                 maxWidth: "var(--max-width-content)",
                 width: "100%",
                 margin: "0 auto",
@@ -483,7 +482,7 @@ export default function Home() {
               {/* text */}
               <div
                 className="flex flex-col flex-[2] min-w-0 self-stretch"
-                style={{ gap: 16 }}
+                style={{ gap: "var(--space-4)" }}
               >
                 <h2
                   data-cursor="text-large"
@@ -508,7 +507,7 @@ export default function Home() {
                     lineHeight: "normal",
                     display: "flex",
                     flexDirection: "column",
-                    gap: 12,
+                    gap: "var(--space-3)",
                   }}
                 >
                   <p style={{ margin: 0 }}>
@@ -591,8 +590,8 @@ export default function Home() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                    columnGap: 32,
-                    rowGap: 16,
+                    columnGap: "var(--space-8)",
+                    rowGap: "var(--space-4)",
                   }}
                 >
                   {/* headers */}
@@ -600,7 +599,7 @@ export default function Home() {
                     style={{
                       fontFamily: "var(--font-mono)",
                       fontSize: "var(--text-xxs)",
-                      color: "rgba(0,0,0,0.5)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       letterSpacing: "var(--tracking-wider)",
                       lineHeight: "var(--leading-snug)",
@@ -612,7 +611,7 @@ export default function Home() {
                     style={{
                       fontFamily: "var(--font-mono)",
                       fontSize: "var(--text-xxs)",
-                      color: "rgba(0,0,0,0.5)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       letterSpacing: "var(--tracking-wider)",
                       lineHeight: "var(--leading-snug)",
@@ -669,7 +668,7 @@ export default function Home() {
           {/* <section
             aria-labelledby="apple-caterpillar-title"
             className="relative flex items-center justify-center w-full overflow-hidden"
-            style={{ minHeight: 460, padding: "64px 16px" }}
+            style={{ minHeight: 460, padding: "var(--space-16) var(--space-4)" }}
           >
             <img
               src="/about-behind-apple-caterpillar.svg"
@@ -699,7 +698,7 @@ export default function Home() {
                 data-cursor="text-regular"
                 className="flex flex-col"
                 style={{
-                  gap: 12,
+                  gap: "var(--space-3)",
                   fontFamily: "var(--font-primary)",
                   fontWeight: "var(--weight-regular)",
                   fontSize: "var(--text-md)",
@@ -720,7 +719,7 @@ export default function Home() {
           {/* ── LOGO STRIP ───────────────────────────────────────── */}
           {/* <section
             className="flex flex-col items-start w-full overflow-hidden"
-            style={{ padding: 128 }}
+            style={{ padding: "var(--space-32)" }}
           >
             <div className="overflow-hidden w-full">
               <div
@@ -736,7 +735,7 @@ export default function Home() {
                     className="flex items-center shrink-0"
                     key={group}
                     aria-hidden={group === 1}
-                    style={{ gap: 64, paddingRight: 64 }}
+                    style={{ gap: "var(--space-16)", paddingRight: "var(--space-16)" }}
                   >
                     {LOGOS.map(({ name, src }, i) => (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -831,20 +830,20 @@ export default function Home() {
               {/* right: loves */}
               <div
                 className="w-full md:w-1/3"
-                style={{ gap: 32 }}
+                style={{ gap: "var(--space-8)" }}
               >
 
                 {/* loves */}
                 <div
                   data-cursor="text-regular"
                   className="flex flex-col w-full md:w-[145px] shrink-0"
-                  style={{ gap: 16 }}
+                  style={{ gap: "var(--space-4)" }}
                 >
                   <span
                     style={{
                       fontFamily: "var(--font-mono)",
                       fontSize: "var(--text-xxs)",
-                      color: "rgba(0,0,0,0.5)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       letterSpacing: "var(--tracking-wider)",
                       lineHeight: "var(--leading-snug)",

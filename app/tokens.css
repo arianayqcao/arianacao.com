@@ -19,8 +19,7 @@
      steps are exact Figma values, expressed in rem
   ------------------------------------------- */
 
-  --text-base-size: 1rem;
-  --text-scale: 1.25; /* major third — ratio reference only */
+  --text-base-size: var(--text-md);
 
   --text-xxs: 0.6875rem;  /* 11px — eyebrow labels (Figma: --font-size/11) */
   --text-xs:  0.75rem;    /* 12px — secondary labels (Figma: --12) */
@@ -47,7 +46,13 @@
   --leading-snug:   1.4;  /* eyebrow labels */
   --leading-normal: 1.5;  /* nav, mid-size text */
   --leading-body:   1.6;  /* body paragraphs (16px → 25.6px) */
-  --leading-loose:  1.7;  /* long-form / readable prose */
+  --leading-heading: 1.2;
+  --leading-compact: 1.3;
+  --leading-case-study: 1.65;
+
+  --line-height-nav: 16px;
+  --line-height-nav-label: 16.8px;
+  --line-height-about-heading: 33.6px;
 
 
   /* -------------------------------------------
@@ -69,9 +74,12 @@
   ------------------------------------------- */
 
   --tracking-tight:  -0.02em;  /* nav resume text */
-  --tracking-normal:  0em;
   --tracking-wide:    0.07em;  /* intermediate utility */
   --tracking-wider:   0.1em;   /* uppercase eyebrow labels */
+  --tracking-nav-label: 1.2px;
+  --tracking-case-study-label: 0.12px;
+  --tracking-case-study-section: 0.2px;
+  --tracking-case-study-title: 0.24px;
 
 
   /* -------------------------------------------
@@ -97,13 +105,9 @@
 
 
   /* -------------------------------------------
-     layout / grid
+     content widths
   ------------------------------------------- */
 
-  --grid-columns:  12;
-  --grid-gutter:   var(--space-4);  /* 16px */
-  --grid-margin:   var(--space-4);  /* 16px */
-  --max-width:     1440px;
   --content-width: 1200px;
   --max-width-content: 100rem; /* 1600px — caps content at wide screens */
 
@@ -120,12 +124,10 @@
 
 
   /* -------------------------------------------
-     transitions
+     cursor transition
   ------------------------------------------- */
 
   --transition-fast:   150ms ease;
-  --transition-base:   250ms ease;
-  --transition-slow:   400ms ease-in-out;
 
   /* -------------------------------------------
      interaction states
@@ -139,12 +141,11 @@
 
   --primitive-white:        #ffffff;
   --primitive-black:        #121212;
+  --primitive-pure-black:   #000;
   --primitive-dark-brown:   #341208;   /* Figma: var(--dark-brown) — hero heading */
   --primitive-grey-42:      #6b6b6b;   /* Figma: var(--color/grey/42) — muted links */
   --primitive-near-black:   #191918;   /* footer background */
   --primitive-surface-dark: #232323;   /* snake game / dark card bg */
-  --primitive-navy:         #0c307a;   /* Lily's Salvadorean card bg */
-  --primitive-spur-black:   #202020;   /* Spur featured card bg */
   --primitive-hot-pink:     #ff3693;   /* DubCoin Reward System featured card bg */
   --primitive-dubhacks-blue: #00538e;  /* DubHacks 2026 featured card bg */
 
@@ -157,7 +158,6 @@
   --primitive-gray-500:     #969696;   /* DubCoin body copy color from the supplied design spec */
   --primitive-gray-900:     #101828;   /* DubCoin section heading color from the supplied design spec */
   --primitive-grey-94:      #f1f0ee;   /* Figma: var(--color/grey/94) — quote card bg */
-  --primitive-grey-96:      #f5f5f5;   /* Figma: var(--color/grey/96) — case study footer bg */
   --primitive-apple-red:    #f60000;   /* Figma: var(--apple-red) — cursor "stop" state */
 
   /* alpha variants */
@@ -175,8 +175,6 @@
   /* surfaces */
   --color-bg:            var(--primitive-white);
   --color-bg-dark:       var(--primitive-near-black);
-  --color-bg-subtle:     #f5f5f5;
-  --color-surface:       var(--primitive-white);
   --color-surface-dark:  var(--primitive-surface-dark);
 
   /* text */
@@ -189,7 +187,6 @@
 
   /* headings */
   --color-heading:      var(--primitive-dark-brown);  /* hero "ariana cao." */
-  --color-heading-dark: var(--primitive-white);       /* footer CTA */
 
   /* accents */
   --color-accent-intuitive:  var(--primitive-green);
@@ -207,15 +204,10 @@
 
   /* custom cursor */
   --color-cursor-default:     var(--primitive-lime);
-  --color-cursor-stop:        var(--primitive-apple-red);
   --color-cursor-disabled:    var(--primitive-lime-50);
-  --color-cursor-text-sm:     var(--primitive-lime);      /* labels, meta, nav */
-  --color-cursor-text-md:     var(--primitive-lime);      /* body, card titles */
-  --color-cursor-text-lg:     var(--primitive-lime);      /* headings, display */
 
   /* borders */
   --color-border:        var(--primitive-black-10);
-  --color-border-strong: rgba(0, 0, 0, 0.2);
 
   /* -------------------------------------------
      nav
@@ -231,13 +223,13 @@
 
 @media (min-width: 768px) {
   :root {
-    --text-base-size: 1.125rem;
+    --text-base-size: var(--text-lg);
   }
 }
 
 @media (min-width: 1200px) {
   :root {
-    --text-base-size: 1.25rem;
+    --text-base-size: var(--text-xl);
   }
 }
 
@@ -336,8 +328,8 @@ body {
   font-size: var(--text-xs);
   font-style: normal;
   font-weight: var(--weight-medium);
-  line-height: 1.65;
-  letter-spacing: 0.12px;
+  line-height: var(--leading-case-study);
+  letter-spacing: var(--tracking-case-study-label);
   text-transform: uppercase;
 }
 
@@ -347,7 +339,7 @@ body {
   font-size: var(--text-sm);
   font-style: normal;
   font-weight: var(--weight-regular);
-  line-height: 1.2;
+  line-height: var(--leading-heading);
   letter-spacing: 0.14px;
 }
 
@@ -357,8 +349,8 @@ body {
   font-size: var(--text-xl);
   font-style: normal;
   font-weight: var(--weight-regular);
-  line-height: 1.2;
-  letter-spacing: 0.2px;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-case-study-section);
 }
 
 
@@ -369,7 +361,7 @@ body {
   font-size: var(--text-24);
   font-style: normal;
   font-weight: var(--weight-regular);
-  line-height: 1.2;
-  letter-spacing: 0.24px;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-case-study-title);
   text-transform: capitalize;
 }

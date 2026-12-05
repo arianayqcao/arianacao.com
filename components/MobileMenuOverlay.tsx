@@ -49,7 +49,7 @@ export default function MobileMenuOverlay() {
       <button
         type="button"
         className="flex md:hidden items-center justify-center"
-        style={{ padding: 8 }}
+        style={{ padding: "var(--space-2)" }}
         aria-label="Open menu"
         aria-expanded={open}
         onClick={() => setOpen(true)}
@@ -62,16 +62,16 @@ export default function MobileMenuOverlay() {
       {open &&
         mounted &&
         createPortal(
-          <div className="fixed inset-0 z-[110] bg-white flex flex-col items-center md:hidden" style={{ padding: 16 }}>
+          <div className="fixed inset-0 z-[110] bg-white flex flex-col items-center md:hidden" style={{ padding: "var(--space-4)" }}>
             {/* top row: logo + close */}
             <div className="flex items-center justify-between w-full shrink-0">
-              <Link href="/" className="flex items-center" style={{ padding: 8 }} onClick={() => setOpen(false)}>
+              <Link href="/" className="flex items-center" style={{ padding: "var(--space-2)" }} onClick={() => setOpen(false)}>
                 <Image src="/apple_logo.svg" alt="Apple Logo" width={40} height={40} />
               </Link>
               <button
                 type="button"
                 aria-label="Close menu"
-                style={{ padding: 8 }}
+                style={{ padding: "var(--space-2)" }}
                 onClick={() => setOpen(false)}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -81,7 +81,7 @@ export default function MobileMenuOverlay() {
             </div>
 
             {/* middle: hero text + links, split top/bottom */}
-            <div className="flex flex-1 flex-col items-center justify-between w-full gap-12" style={{ paddingBlock: 64 }}>
+            <div className="flex flex-1 flex-col items-center justify-between w-full gap-12" style={{ paddingBlock: "var(--space-16)" }}>
               <h2
                 className="flex flex-col text-[72px] leading-[80px] text-center w-full"
                 style={{ fontFamily: "var(--font-primary)", fontWeight: "var(--weight-black)", color: "var(--color-heading)" }}
@@ -102,8 +102,8 @@ export default function MobileMenuOverlay() {
                         fontSize: "var(--text-sm)",
                         color: "var(--color-text)",
                         textTransform: "uppercase",
-                        padding: "4px 8px",
-                        lineHeight: "16px",
+                        padding: "var(--space-1) var(--space-2)",
+                        lineHeight: "var(--line-height-nav)",
                       }}
                     >
                       {label}
@@ -122,15 +122,15 @@ export default function MobileMenuOverlay() {
                       fontSize: "var(--text-sm)",
                       color: "var(--color-text)",
                       textTransform: "uppercase",
-                      padding: "4px 8px",
-                      lineHeight: "16px",
+                      padding: "var(--space-1) var(--space-2)",
+                      lineHeight: "var(--line-height-nav)",
                     }}
                   >
                     resume
                   </a>
                 </div>
 
-                <div className="flex items-center justify-end w-full" style={{ paddingBottom: 16 }}>
+                <div className="flex items-center justify-end w-full" style={{ paddingBottom: "var(--space-4)" }}>
                   <CaterpillarIcon className="h-[96px] w-auto" />
                 </div>
               </div>

@@ -234,19 +234,19 @@ export default function SnakeGame() {
         position: "fixed",
         inset: 0,
         zIndex: 50,
-        background: "#232323",
-        padding: 16,
+        background: "var(--color-surface-dark)",
+        padding: "var(--space-4)",
         display: "flex",
         flexDirection: "column",
-        gap: 20,
+        gap: "var(--space-5)",
       } : {
-        background: "#232323",
+        background: "var(--color-surface-dark)",
         width: 634,
         maxWidth: "100%",
-        padding: 16,
+        padding: "var(--space-4)",
         display: "flex",
         flexDirection: "column",
-        gap: 20,
+        gap: "var(--space-5)",
         margin: "0 auto",
       }}
     >
@@ -273,9 +273,9 @@ export default function SnakeGame() {
           <span
             style={{
               fontFamily: "var(--font-primary)",
-              fontWeight: 900,
-              fontSize: 16,
-              color: "white",
+              fontWeight: "var(--weight-black)",
+              fontSize: "var(--text-md)",
+              color: "var(--primitive-white)",
               minWidth: 12,
               textAlign: "center",
             }}
@@ -284,14 +284,14 @@ export default function SnakeGame() {
           </span>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
           {/* mute button */}
           <button
             onClick={() => setMuted((m) => !m)}
             aria-label={muted ? "Unmute" : "Mute"}
             style={{
               background: "none", border: "none", cursor: "pointer",
-              opacity: 0.6, color: "white", padding: 0, lineHeight: 0,
+              opacity: 0.6, color: "var(--primitive-white)", padding: 0, lineHeight: 0,
             }}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -318,7 +318,7 @@ export default function SnakeGame() {
               aria-label="Close game"
               style={{
                 background: "none", border: "none", cursor: "pointer",
-                opacity: 0.6, color: "white", padding: 0, lineHeight: 0,
+                opacity: 0.6, color: "var(--primitive-white)", padding: 0, lineHeight: 0,
               }}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -372,15 +372,15 @@ export default function SnakeGame() {
                 onClick={handleMobilePlay}
                 style={{
                   fontFamily: "var(--font-mono)",
-                  fontSize: 14,
-                  color: "white",
+                  fontSize: "var(--text-sm)",
+                  color: "var(--primitive-white)",
                   textTransform: "uppercase",
-                  letterSpacing: "0.1em",
+                  letterSpacing: "var(--tracking-wider)",
                   border: "1px solid rgba(255,255,255,0.4)",
                   padding: "10px 28px",
                   cursor: "pointer",
                   background: "rgba(35,35,35,0.8)",
-                  borderRadius: 4,
+                  borderRadius: "var(--radius-sm)",
                 }}
               >
                 Play
@@ -397,7 +397,7 @@ export default function SnakeGame() {
                 flexDirection: "column",
                 alignItems: "center", justifyContent: "center", gap: 6,
                 fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.35)",
-                fontSize: 11, textTransform: "uppercase", letterSpacing: "0.1em",
+                fontSize: "var(--text-xxs)", textTransform: "uppercase", letterSpacing: "var(--tracking-wider)",
                 textAlign: "center", pointerEvents: "none",
               }}
             >
@@ -411,23 +411,23 @@ export default function SnakeGame() {
               style={{
                 position: "absolute", inset: 0,
                 display: "flex", flexDirection: "column",
-                alignItems: "center", justifyContent: "center", gap: 16,
+                alignItems: "center", justifyContent: "center", gap: "var(--space-4)",
                 background: "rgba(30,30,30,0.92)",
               }}
             >
-              <span style={{ fontFamily: "var(--font-primary)", fontWeight: 700, fontSize: 20, color: "white" }}>
+              <span style={{ fontFamily: "var(--font-primary)", fontWeight: "var(--weight-bold)", fontSize: "var(--text-xl)", color: "var(--primitive-white)" }}>
                 GAME OVER
               </span>
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-xxs)", color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "var(--tracking-wider)" }}>
                 Score: {score}
               </span>
               <button
                 onClick={startGame}
                 style={{
-                  fontFamily: "var(--font-mono)", fontSize: 11, color: "white",
-                  textTransform: "uppercase", letterSpacing: "0.1em",
+                  fontFamily: "var(--font-mono)", fontSize: "var(--text-xxs)", color: "var(--primitive-white)",
+                  textTransform: "uppercase", letterSpacing: "var(--tracking-wider)",
                   border: "1px solid rgba(255,255,255,0.25)",
-                  padding: "8px 20px", cursor: "pointer", background: "transparent",
+                  padding: "var(--space-2) var(--space-5)", cursor: "pointer", background: "transparent",
                 }}
               >
                 Play again

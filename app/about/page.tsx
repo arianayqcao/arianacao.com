@@ -100,7 +100,7 @@ export default function AboutPage() {
 
             {/* ── mobile-only: hero portrait ── */}
             <div
-              className="md:hidden relative w-full rounded-[8px] overflow-hidden shrink-0"
+              className="md:hidden relative w-full rounded-[var(--radius-md)] overflow-hidden shrink-0"
               style={{ aspectRatio: "346 / 448" }}
             >
               <Image
@@ -114,7 +114,7 @@ export default function AboutPage() {
 
             {/* ── mobile-only: 2-up photos ── */}
             <div className="md:hidden flex gap-4 h-[238px] shrink-0">
-              <div className="flex-1 relative rounded-[4px] overflow-hidden">
+              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
                 <Image
                   src="/images/about/ariana_sitting_in_plane_sideways.JPG"
                   alt="Ariana sitting in plane sideways"
@@ -122,7 +122,7 @@ export default function AboutPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex-1 relative rounded-[4px] overflow-hidden">
+              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
                 <Image
                   src="/images/lilies.png"
                   alt="Lilies"
@@ -139,8 +139,8 @@ export default function AboutPage() {
                 <h1
                   style={{
                     fontFamily: "var(--font-primary)",
-                    fontWeight: 700,
-                    fontSize: 36,
+                    fontWeight: "var(--weight-bold)",
+                    fontSize: "var(--text-3xl)",
                     lineHeight: "normal",
                     color: "var(--color-text)",
                   }}
@@ -150,8 +150,8 @@ export default function AboutPage() {
                 <div
                   style={{
                     fontFamily: "var(--font-primary)",
-                    fontWeight: 400,
-                    fontSize: 16,
+                    fontWeight: "var(--weight-regular)",
+                    fontSize: "var(--text-md)",
                     lineHeight: "normal",
                     color: "var(--color-text)",
                   }}
@@ -197,8 +197,8 @@ export default function AboutPage() {
                 <h2
                   style={{
                     fontFamily: "var(--font-primary)",
-                    fontWeight: 700,
-                    fontSize: 18,
+                    fontWeight: "var(--weight-bold)",
+                    fontSize: "var(--text-lg)",
                     lineHeight: "normal",
                     color: "var(--color-text)",
                   }}
@@ -212,16 +212,16 @@ export default function AboutPage() {
                       className="flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-0"
                       style={{
                         fontFamily: "var(--font-primary)",
-                        fontSize: 16,
+                        fontSize: "var(--text-md)",
                         lineHeight: "normal",
                       }}
                     >
                       <div className="flex items-center gap-1">
                         <span>{item.company}</span>
                         <span>/</span>
-                        <span style={{ color: "rgba(0,0,0,0.7)" }}>{item.role}</span>
+                        <span style={{ color: "var(--color-text-dimmed)" }}>{item.role}</span>
                       </div>
-                      <span style={{ color: "rgba(0,0,0,0.7)", flexShrink: 0 }}>{item.period}</span>
+                      <span style={{ color: "var(--color-text-dimmed)", flexShrink: 0 }}>{item.period}</span>
                     </div>
                   ))}
                 </div>
@@ -232,8 +232,8 @@ export default function AboutPage() {
                 <h2
                   style={{
                     fontFamily: "var(--font-primary)",
-                    fontWeight: 700,
-                    fontSize: 18,
+                    fontWeight: "var(--weight-bold)",
+                    fontSize: "var(--text-lg)",
                     lineHeight: "normal",
                     color: "var(--color-text)",
                   }}
@@ -244,22 +244,22 @@ export default function AboutPage() {
                   className="flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-0"
                   style={{
                     fontFamily: "var(--font-primary)",
-                    fontSize: 16,
+                    fontSize: "var(--text-md)",
                     lineHeight: "normal",
                   }}
                 >
                   <div className="flex items-center gap-1">
                     <span>University of Washington</span>
                     <span>/</span>
-                    <span style={{ color: "rgba(0,0,0,0.7)" }}>BS in Informatics</span>
+                    <span style={{ color: "var(--color-text-dimmed)" }}>BS in Informatics</span>
                   </div>
-                  <span style={{ color: "rgba(0,0,0,0.7)", flexShrink: 0 }}>2023 - Present</span>
+                  <span style={{ color: "var(--color-text-dimmed)", flexShrink: 0 }}>2023 - Present</span>
                 </div>
               </div>
             </div>
 
             {/* ── desktop-only: center portrait ── */}
-            <div className="hidden md:block flex-1 relative rounded-[4px] overflow-hidden self-stretch">
+            <div className="hidden md:block flex-1 relative rounded-[var(--radius-sm)] overflow-hidden self-stretch">
               <Image
                 src="/images/ariana-holding-flowers.png"
                 alt="Ariana holding flowers"
@@ -271,7 +271,7 @@ export default function AboutPage() {
 
             {/* ── desktop-only: right column (2 photos stacked) ── */}
             <div className="hidden md:flex flex-1 flex-col gap-4 self-stretch">
-              <div className="flex-1 relative rounded-[4px] overflow-hidden">
+              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
                 <Image
                   src="/images/about/ariana_sitting_in_plane_sideways.JPG"
                   alt="Ariana sitting in plane sideways"
@@ -279,7 +279,7 @@ export default function AboutPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex-1 relative rounded-[4px] overflow-hidden">
+              <div className="flex-1 relative rounded-[var(--radius-sm)] overflow-hidden">
                 <Image
                   src="/images/lilies.png"
                   alt="Lilies"
@@ -293,17 +293,17 @@ export default function AboutPage() {
         </section>
 
         {/* ── Section 2: photo gallery ─────────────────────────────────── */}
-        <section className="p-4" style={{ paddingTop: 100, paddingBottom: 32 }}>
-          <div className="flex flex-col" style={{ gap: 16 }}>
+        <section className="p-4" style={{ paddingTop: 100, paddingBottom: "var(--space-8)" }}>
+          <div className="flex flex-col" style={{ gap: "var(--space-4)" }}>
             {/* heading */}
-            <div className="flex flex-col gap-[10px]" style={{ marginBottom: 16 }}>
+            <div className="flex flex-col gap-[10px]" style={{ marginBottom: "var(--space-4)" }}>
               <h2
                 style={{
                   fontFamily: "var(--font-primary)",
-                  fontWeight: 600,
-                  fontSize: 32,
+                  fontWeight: "var(--weight-semibold)",
+                  fontSize: "var(--text-2xl)",
                   letterSpacing: "-0.24px",
-                  lineHeight: "33.6px",
+                  lineHeight: "var(--line-height-about-heading)",
                   color: "var(--color-text)",
                 }}
               >
@@ -312,9 +312,9 @@ export default function AboutPage() {
               <p
                 style={{
                   fontFamily: "var(--font-primary)",
-                  fontSize: 16,
+                  fontSize: "var(--text-md)",
                   lineHeight: "normal",
-                  color: "#6b6b6b",
+                  color: "var(--color-text-subtle)",
                 }}
               >
                 My alternative dream job would be a food reviewer.
@@ -328,7 +328,7 @@ export default function AboutPage() {
                   {row.images.map((img, imgIdx) => (
                     <div
                       key={imgIdx}
-                      className="relative rounded-[2px] md:rounded-[4px] overflow-hidden"
+                      className="relative rounded-[2px] md:rounded-[var(--radius-sm)] overflow-hidden"
                       style={{ flex: img.flex }}
                     >
                       <Image
@@ -347,14 +347,14 @@ export default function AboutPage() {
         </section>
 
         {/* ── Section 3: music ─────────────────────────────────────────── */}
-        <section className="p-4 flex flex-col gap-[10px]" style={{ paddingTop: 100, paddingBottom: 32 }}>
+        <section className="p-4 flex flex-col gap-[10px]" style={{ paddingTop: 100, paddingBottom: "var(--space-8)" }}>
           <h2
             style={{
               fontFamily: "var(--font-primary)",
-              fontWeight: 600,
-              fontSize: 24,
+              fontWeight: "var(--weight-semibold)",
+              fontSize: "var(--text-24)",
               letterSpacing: "-0.24px",
-              lineHeight: "33.6px",
+              lineHeight: "var(--line-height-about-heading)",
               color: "var(--color-text)",
             }}
           >
@@ -363,10 +363,10 @@ export default function AboutPage() {
           <p
             style={{
               fontFamily: "var(--font-primary)",
-              fontWeight: 400,
-              fontSize: 16,
+              fontWeight: "var(--weight-regular)",
+              fontSize: "var(--text-md)",
               lineHeight: "25.6px",
-              color: "#6b6b6b",
+              color: "var(--color-text-subtle)",
             }}
           >
             I describe my music taste as whiplash. You&apos;ll go from the most heart wrenching,

@@ -219,7 +219,7 @@ function PlayCardMedia({ title, media, overlayPlayIcon }: { title: string; media
 
 function PlayCard({ item }: { item: PlayItem }) {
   const card = (
-    <div className="play-card flex flex-col w-full pb-4" style={{ gap: 8 }}>
+    <div className="play-card flex flex-col w-full pb-4" style={{ gap: "var(--space-2)" }}>
       <PlayCardMedia title={item.title} media={item.media} overlayPlayIcon={item.overlayPlayIcon} />
       <div className="flex flex-col w-full" style={{ gap: 0 }}>
     <span
@@ -239,7 +239,7 @@ function PlayCard({ item }: { item: PlayItem }) {
         fontFamily: "var(--font-primary)",
         fontWeight: "var(--weight-regular)",
         fontSize: "var(--text-sm)",
-        color: "rgba(0,0,0,0.5)",
+        color: "var(--color-text-muted)",
         lineHeight: "normal",
         whiteSpace: "pre-line",
       }}
@@ -268,7 +268,7 @@ export default function PlayPage() {
 
       <main className="flex flex-col items-center w-full">
         {/* ── title bar ──────────────────────────────────────────── */}
-        <section className="flex items-center justify-between w-full" style={{ padding: 16 }}>
+        <section className="flex items-center justify-between w-full" style={{ padding: "var(--space-4)" }}>
           <div className="flex flex-col items-start">
             <h1
               style={{
@@ -288,8 +288,8 @@ export default function PlayPage() {
                 fontFamily: "var(--font-mono)",
                 fontSize: "var(--text-xs)",
                 color: "var(--color-text)",
-                letterSpacing: "1.2px",
-                lineHeight: "16.8px",
+                letterSpacing: "var(--tracking-nav-label)",
+                lineHeight: "var(--line-height-nav-label)",
               }}
             >
               Publication Art and Personal Artwork
@@ -300,7 +300,7 @@ export default function PlayPage() {
         </section>
 
         {/* Three stacked columns on desktop; the same columns stack on mobile. */}
-        <section className="play-columns w-full" style={{ padding: 16 }}>
+        <section className="play-columns w-full" style={{ padding: "var(--space-4)" }}>
           {PLAY_COLUMNS.map((column, columnIndex) => (
             <div className="play-column" key={columnIndex}>
               {column.map((item) => (

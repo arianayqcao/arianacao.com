@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 const HEADER_LINK_STYLE = {
   fontSize: "var(--text-sm)",
   letterSpacing: "var(--tracking-tight)",
-  lineHeight: "16px",
+  lineHeight: "var(--line-height-nav)",
   fontWeight: "var(--weight-regular)", // or regular/bold/black
 } as const;
 

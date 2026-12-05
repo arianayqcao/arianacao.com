@@ -26,11 +26,11 @@ export default function Footer() {
     <footer
         className="relative flex flex-col items-center justify-center overflow-hidden w-full"
         style={{
-          background: "#191918",
-          paddingTop: 64,
-          paddingBottom: 16,
-          paddingInline: 16,
-          gap: 64,
+          background: "var(--color-bg-dark)",
+          paddingTop: "var(--space-16)",
+          paddingBottom: "var(--space-4)",
+          paddingInline: "var(--space-4)",
+          gap: "var(--space-16)",
         }}
       >
 
@@ -49,7 +49,7 @@ export default function Footer() {
                   fontFamily: "var(--font-primary)",
                   fontWeight: "var(--weight-bold)",
                   fontSize: "var(--text-3xl)",
-                  color: "white",
+                  color: "var(--primitive-white)",
                   lineHeight: "normal",
                   margin: 0,
                 }}
@@ -61,7 +61,7 @@ export default function Footer() {
                 style={{
                   fontFamily: "var(--font-mono)",
                   fontSize: "var(--text-md)",
-                  color: "white",
+                  color: "var(--primitive-white)",
                   lineHeight: "var(--leading-body)",
                   margin: 0,
                   fontStyle: "normal",
@@ -72,14 +72,14 @@ export default function Footer() {
             </div>
 
             {/* bottom: link columns */}
-            <div className="flex items-center shrink-0" style={{ gap: 32 }}>
+            <div className="flex items-center shrink-0" style={{ gap: "var(--space-8)" }}>
               {/* say hi */}
-              <div className="flex flex-col" style={{ gap: 8, width: 145 }}>
+              <div className="flex flex-col" style={{ gap: "var(--space-2)", width: 145 }}>
                 <span
                   style={{
                     fontFamily: "var(--font-mono)",
                     fontSize: "var(--text-xxs)",
-                    color: "white",
+                    color: "var(--primitive-white)",
                     textTransform: "uppercase",
                     letterSpacing: "var(--tracking-wider)",
                     lineHeight: "var(--leading-snug)",
@@ -101,7 +101,7 @@ export default function Footer() {
                       style={{
                         fontFamily: "var(--font-mono)",
                         fontSize: "var(--text-md)",
-                        color: "#6b6b6b",
+                        color: "var(--color-text-on-dark-muted)",
                         lineHeight: "var(--leading-body)",
                         textDecoration: "none",
                         background: "none",
@@ -123,7 +123,7 @@ export default function Footer() {
                       style={{
                         fontFamily: "var(--font-mono)",
                         fontSize: "var(--text-md)",
-                        color: "#6b6b6b",
+                        color: "var(--color-text-on-dark-muted)",
                         lineHeight: "var(--leading-body)",
                         textDecoration: "none",
                       }}
@@ -135,12 +135,12 @@ export default function Footer() {
               </div>
 
               {/* page */}
-              <div className="flex flex-col" style={{ gap: 8, width: 145 }}>
+              <div className="flex flex-col" style={{ gap: "var(--space-2)", width: 145 }}>
                 <span
                   style={{
                     fontFamily: "var(--font-mono)",
                     fontSize: "var(--text-xxs)",
-                    color: "white",
+                    color: "var(--primitive-white)",
                     textTransform: "uppercase",
                     letterSpacing: "var(--tracking-wider)",
                     lineHeight: "var(--leading-snug)",
@@ -155,7 +155,7 @@ export default function Footer() {
                     style={{
                       fontFamily: "var(--font-mono)",
                       fontSize: "var(--text-md)",
-                      color: "#6b6b6b",
+                      color: "var(--color-text-on-dark-muted)",
                       lineHeight: "var(--leading-body)",
                       textDecoration: "none",
                     }}
@@ -184,7 +184,7 @@ export default function Footer() {
                 fontFamily: "var(--font-primary)",
                 fontWeight: "var(--weight-regular)",
                 fontSize: "var(--text-md)",
-                color: "#6b6b6b",
+                color: "var(--color-text-on-dark-muted)",
                 lineHeight: "var(--leading-body)",
               }}
             >
@@ -194,7 +194,7 @@ export default function Footer() {
               style={{
                 fontFamily: "var(--font-mono)",
                 fontSize: "var(--text-md)",
-                color: "#6b6b6b",
+                color: "var(--color-text-on-dark-muted)",
                 lineHeight: "var(--leading-body)",
                 fontStyle: "normal",
               }}
@@ -203,13 +203,13 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="flex items-center" style={{ gap: 32 }}>
+          <div className="flex items-center" style={{ gap: "var(--space-8)" }}>
             <a
               href="https://github.com/arianayqcao"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              style={{ color: "#6b6b6b", lineHeight: 0 }}
+              style={{ color: "var(--color-text-on-dark-muted)", lineHeight: 0 }}
             >
               <svg
                 width="20" height="20" viewBox="0 0 20 20"
@@ -236,7 +236,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              style={{ color: "#6b6b6b", lineHeight: 0 }}
+              style={{ color: "var(--color-text-on-dark-muted)", lineHeight: 0 }}
             >
               <svg
                 width="20" height="20" viewBox="0 0 20 20"

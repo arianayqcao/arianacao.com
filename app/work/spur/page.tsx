@@ -206,7 +206,7 @@ function FeatureRow({ feature }: { feature: Feature }) {
         className="relative w-full md:flex-1 shrink-0 overflow-hidden flex items-center justify-center"
         style={{
           aspectRatio: feature.aspect,
-          background: feature.dark ? "#000" : undefined,
+          background: feature.dark ? "var(--primitive-pure-black)" : undefined,
         }}
       >
         {feature.video ? (
