@@ -9,17 +9,11 @@ const sections = [
   ["define", "Define"],
   ["insights", "Insights"],
   ["ideation", "Ideation"],
+  ["testing", "Testing"],
   ["iteration", "Iteration"],
   ["final-solution", "Solution"],
   ["reflection", "Reflection"],
 ] as const;
-
-const impact = [
-  {
-    value: "Won Best Research-Driven Design",
-    label: "at the Design For America Expo 2026",
-  },
-];
 
 const FINDINGS = [
   {
@@ -42,6 +36,7 @@ const FINDINGS = [
 type Feature = {
   title: string;
   description: string;
+  painPoint: string;
   image?: string;
   video?: string;
   aspect: string;
@@ -52,6 +47,7 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     title: "Search Intentionally",
+    painPoint: "Inspiration searches can turn into aimless scrolling.",
     description:
       "Search intentionally reminds you what to look for, and encourages quick deep dives than long rabbit holes. All uploads will go directly to your active workspace.",
     video: "/videos/spur/Search-Intentionally.mp4",
@@ -60,6 +56,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Inspiration Feed",
+    painPoint: "Good saves get buried and rarely resurfaced.",
     description:
       "Spur keeps a library of all your saved inspirations. Use search tools to find the inspirations you need, and resurface the ones you missed.",
     video: "/videos/spur/inspiration-feed.mp4",
@@ -67,13 +64,15 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Insights",
+    painPoint: "The context behind a save gets lost.",
     description:
       "Images will automatically upload with a brief description. Add your own descriptions to provide further context. Insights help you dive deeper into why you saved the image.",
     video: "/videos/spur/insights.mp4",
-    aspect: "700 / 700",
+    aspect: "2 / 1",
   },
   {
     title: "Albums",
+    painPoint: "Chronological piles make related saves hard to find.",
     description:
       "Organize your saved content into albums to make it easier to revisit inspiration and take creative action.",
     video: "/videos/spur/albums.mp4",
@@ -82,6 +81,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Creating Workspaces",
+    painPoint: "Collecting inspiration rarely leads to starting a project.",
     description:
       "Workspaces provide sub-boards tailored to your initial intentions.",
     video: "/videos/spur/creating-workspace.mp4",
@@ -90,6 +90,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Workspace - Notes",
+    painPoint: "Ideas about how to use a reference fade after saving it.",
     description:
       "Take notes on-the-go using voice memos or the note tool to capture your immediate thoughts on your saved content and refer back to them later.",
     image: "/images/Spur/spur-notes.png",
@@ -98,6 +99,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Exporting",
+    painPoint: "Taking a collection into another tool interrupts creative work.",
     description: "Export your workspace as a PNG.",
     image: "/images/Spur/spur-exporting.png",
     aspect: "150 / 113",
@@ -105,6 +107,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Figma Integration",
+    painPoint: "Saved references are hard to bring into a design workflow.",
     description:
       "Spur's Figma plugin lets you easily import your workspaces as separate images.",
     image: "/images/Spur/figma-plugin.webp",
@@ -143,14 +146,16 @@ function Section({
   label,
   title,
   children,
+  className = "",
 }: {
   id: string;
   label: string;
   title: string;
   children?: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="case-study-section" id={id}>
+    <section className={`case-study-section ${className}`} id={id}>
       <Eyebrow>{label}</Eyebrow>
       <h2 className="text-case-study-section-title">{title}</h2>
       {children && (
@@ -194,6 +199,7 @@ function FeatureRow({ feature }: { feature: Feature }) {
     <div className="flex flex-col md:flex-row items-start justify-center w-full gap-6">
       <div className="flex flex-col shrink-0 w-full md:w-[276px] gap-2">
         <h4>{feature.title}</h4>
+        <p className="spur-feature-pain-point">Addresses: {feature.painPoint}</p>
         <p>{feature.description}</p>
       </div>
       <div
@@ -297,15 +303,10 @@ export default function SpurPage() {
               </div>
             </header>
 
-            {/* ---------- Stats ---------- */}
-            <section className="case-study-stats" aria-label="Project data">
-              {impact.map((stat) => (
-                <div key={stat.value}>
-                  <strong>{stat.value}</strong>
-                  <p>{stat.label}</p>
-                </div>
-              ))}
-            </section>
+            <aside className="spur-award">
+              <strong>Won Best Research-Driven Design</strong>
+              <p>at the Design For America Expo 2026</p>
+            </aside>
 
             {/* ---------- Context ---------- */}
             <Section
@@ -325,6 +326,7 @@ export default function SpurPage() {
             {/* ---------- Define ---------- */}
             <Section
               id="define"
+              className="spur-define"
               label="Define"
               title="How might we help people organize their saved content into actionable sources of creativity?"
             />
@@ -346,6 +348,7 @@ export default function SpurPage() {
                 width={342}
                 height={300}
                 src="/images/Spur/initial-research.webp"
+                className="spur-research-media"
                 alt="Collage summarizing Spur's user research: over 100 survey responses, 8 recorded interviews, and 25 literature reviews"
               />
 
@@ -395,11 +398,14 @@ export default function SpurPage() {
                 src="/images/Spur/user-flows.webp"
                 alt="Four sketched user flow diagrams for Spur: media search, importing inspiration, project creation, and onboarding"
               />
+            </Section>
 
-              <h3>
-                We vibe coded a mid-fidelity prototype to better understand how
-                users would upload content and create spaces.
-              </h3>
+            {/* ---------- Testing ---------- */}
+            <Section
+              id="testing"
+              label="Testing"
+              title="We vibe coded a mid-fidelity prototype to better understand how users would upload content and create spaces."
+            >
               <p>
                 We discovered that users would find more value creating insights
                 and actions in the workspace rather than purely in the
@@ -438,9 +444,9 @@ export default function SpurPage() {
 
               <Media
                 width={1715}
-                height={1220}
-                src="/images/Spur/spur-final-designs.webp"
-                alt="Spur app screens"
+                height={960}
+                src="/images/Spur/spur-gradient.webp"
+                alt="Spur app splash screen with the tagline 'Turn your cluttered saves into creative action'"
               />
 
               <div className="flex flex-col w-full gap-16">
@@ -466,13 +472,6 @@ export default function SpurPage() {
                   </li>
                 ))}
               </ol>
-
-              <Media
-                width={1715}
-                height={960}
-                src="/images/Spur/spur-gradient.webp"
-                alt="Spur app splash screen with the tagline 'Turn your cluttered saves into creative action'"
-              />
             </Section>
 
             <Link className="case-study-nextProject" href="/work/dubcoin-system">
