@@ -2,7 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import { pageMetadata, portfolioPages } from "@/lib/seo";
 import PlayVideo from "./PlayVideo";
+
+export const metadata = pageMetadata(
+  portfolioPages.play,
+  "Play | Creative Experiments by Ariana Cao",
+  "Explore Ariana Cao’s personal artwork, publication design, motion graphics, and shader experiments.",
+);
 
 /* ─── data ──────────────────────────────────────────────────────── */
 

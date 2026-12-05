@@ -1,6 +1,34 @@
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import { linkedInUrl, pageMetadata, portfolioPages, siteName, siteUrl } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  portfolioPages.about,
+  "About Ariana Cao | Product Designer and UW Informatics Student",
+  "Meet Ariana Cao, a Seattle product designer and University of Washington Informatics student. See her design experience at Wick and DubHacks and get in touch.",
+);
+
+const profileUrl = new URL(portfolioPages.about, siteUrl).href;
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: profileUrl,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${profileUrl}#ariana-cao`,
+    name: siteName,
+    url: siteUrl.href,
+    jobTitle: "Product Designer",
+    description: metadata.description,
+    image: new URL("/images/about/hero-portrait.png", siteUrl).href,
+    sameAs: [linkedInUrl],
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Washington",
+    },
+  },
+};
 
 /* ─── data ──────────────────────────────────────────────────────────── */
 
@@ -91,6 +119,12 @@ const SPOTIFY_ROWS = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profile).replace(/</g, "\\u003c"),
+        }}
+      />
       <SiteHeader />
 
       <main>
@@ -145,7 +179,7 @@ export default function AboutPage() {
                     color: "var(--color-text)",
                   }}
                 >
-                  I&apos;m Ariana!
+                  I&apos;m Ariana Cao!
                 </h1>
                 <div
                   style={{
@@ -156,11 +190,11 @@ export default function AboutPage() {
                     color: "var(--color-text)",
                   }}
                 >
-                  <p>Student at UW-Seattle, from the Bay Area.</p>
+                  <p>I&apos;m a product designer in Seattle, originally from the Bay Area.</p>
                   <br />
                   <p>
-                    I&apos;m a 3rd-year undergrad student pursuing Informatics at the University of
-                    Washington in Seattle.
+                    I&apos;m a 4th-year undergrad student pursuing Informatics at the University of
+                    Washington (UW).
                   </p>
                   <br />
                   <p>
@@ -179,7 +213,7 @@ export default function AboutPage() {
                     </a>{" "}
                     or at{" "}
                     <a
-                      href="https://www.linkedin.com/in/ariana-yq-cao/"
+                      href={linkedInUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline"

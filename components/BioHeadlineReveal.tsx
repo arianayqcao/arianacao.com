@@ -55,7 +55,7 @@ export default function BioHeadlineReveal() {
         textAlign: "center",
       }}
     >
-      Ariana is a product designer who <br />
+      Ariana is a Seattle product designer who <br />
       builds like an engineer, thinks like a founder, <br />
       and prototypes like a kid.
     </p>

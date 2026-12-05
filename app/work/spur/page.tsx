@@ -3,6 +3,14 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import CaseStudyScrollFade from "@/components/CaseStudyScrollFade";
+import { pageMetadata, portfolioPages } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  portfolioPages.spur,
+  "Spur | Product Design Case Study by Ariana Cao",
+  "See how Ariana Cao used research and prototyping to design Spur, a tool that helps creatives organize saved inspiration and turn it into projects.",
+  { url: "/images/Spur/hero-cover.jpg", alt: "Spur product design case study cover" },
+);
 
 const sections = [
   ["context", "Context"],

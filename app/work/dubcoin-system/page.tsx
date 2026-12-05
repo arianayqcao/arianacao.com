@@ -3,6 +3,14 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import CaseStudyScrollFade from "@/components/CaseStudyScrollFade";
+import { pageMetadata, portfolioPages } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  portfolioPages.dubcoin,
+  "DubHacks DubCoin | Product Design Case Study by Ariana Cao",
+  "Explore Ariana Cao’s DubHacks case study, from shipping an attendee profile to redesigning the DubCoin prize redemption experience.",
+  { url: "/images/DubCoin/dubcoins-hero.png", alt: "DubHacks DubCoin prize redemption interface" },
+);
 
 const sections = [
   ["context", "Context"],

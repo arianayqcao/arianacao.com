@@ -14,8 +14,8 @@ const bioDetails = [
   },
   {
     logo: "/logos/hero-bio-subtitle/uw-logo.png",
-    label: "Informatics @UW",
-    alt: "University of Washington",
+    label: "University of Washington",
+    alt: "",
   },
   {
     logo: "/logos/hero-bio-subtitle/dh-logo.svg",
