@@ -430,7 +430,7 @@ export default function Home() {
                       muted
                       playsInline
                       className="w-auto object-contain"
-                      style={{ height: "90%" }}
+                      style={{ height: "90%", translate: "0 10%" }}
                     />
                   </div>
                 </FeaturedCoverCard>
