@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
+import { createPortal } from "react-dom";
 
 type Point = { x: number; y: number };
 type Dir = "UP" | "DOWN" | "LEFT" | "RIGHT";
@@ -8,34 +9,37 @@ type Phase = "idle" | "playing" | "over";
 
 const COLS = 34;
 const ROWS = 22;
+const MOBILE_COLS = Math.round(COLS / 1.5);
+const MOBILE_HEADER_HEIGHT = 60;
 const CELL = 16;
 const TICK_MS = 150;
 const OPP: Record<Dir, Dir> = { UP: "DOWN", DOWN: "UP", LEFT: "RIGHT", RIGHT: "LEFT" };
 
-const INIT_SNAKE: Point[] = [
-  { x: 17, y: 11 },
-  { x: 16, y: 11 },
-  { x: 15, y: 11 },
-];
+function initialGame(cols = COLS, rows = ROWS, going = false) {
+  const x = Math.floor(cols / 2);
+  const y = Math.floor(rows / 2);
+  return {
+    cols, rows,
+    snake: [{ x, y }, { x: x - 1, y }, { x: x - 2, y }],
+    dir: "RIGHT" as Dir,
+    next: "RIGHT" as Dir,
+    apple: { x: x + Math.round(cols * 9 / COLS), y },
+    alive: true,
+    going,
+  };
+}
 
-function randPos(snake: Point[]): Point {
+function randPos(snake: Point[], cols: number, rows: number): Point {
   let p: Point;
   do {
-    p = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
+    p = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
   } while (snake.some((s) => s.x === p.x && s.y === p.y));
   return p;
 }
 
 export default function SnakeGame() {
   const cvs = useRef<HTMLCanvasElement>(null);
-  const state = useRef({
-    snake: INIT_SNAKE.map((p) => ({ ...p })),
-    dir: "RIGHT" as Dir,
-    next: "RIGHT" as Dir,
-    apple: { x: 26, y: 11 } as Point,
-    alive: true,
-    going: false,
-  });
+  const state = useRef(initialGame());
   const interval = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStart = useRef({ x: 0, y: 0 });
 
@@ -47,13 +51,15 @@ export default function SnakeGame() {
   const [score, setScore] = useState(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [muted, setMuted] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState(false);
+  const [mobileRows, setMobileRows] = useState(0);
+  const mobileExpanded = mobileRows > 0;
 
   /* Lock body scroll when fullscreen on mobile */
   useEffect(() => {
     if (!mobileExpanded) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [mobileExpanded]);
 
   /* ── draw ─────────────────────────────────────────────────── */
@@ -65,7 +71,7 @@ export default function SnakeGame() {
     const { snake, apple } = state.current;
 
     ctx.fillStyle = "#1e1e1e";
-    ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     snake.forEach((seg, i) => {
       ctx.fillStyle = i === 0 ? "#93F200" : "#7BC100";
@@ -99,8 +105,8 @@ export default function SnakeGame() {
     else nx.x += 1;
 
     if (
-      nx.x < 0 || nx.x >= COLS ||
-      nx.y < 0 || nx.y >= ROWS ||
+      nx.x < 0 || nx.x >= s.cols ||
+      nx.y < 0 || nx.y >= s.rows ||
       s.snake.some((seg) => seg.x === nx.x && seg.y === nx.y)
     ) {
       s.alive = false;
@@ -122,7 +128,7 @@ export default function SnakeGame() {
     const ate = nx.x === s.apple.x && nx.y === s.apple.y;
     s.snake.unshift(nx);
     if (ate) {
-      s.apple = randPos(s.snake);
+      s.apple = randPos(s.snake, s.cols, s.rows);
       setScore((n) => n + 1);
       if (!mutedRef.current && biteSound.current) {
         biteSound.current.currentTime = 0;
@@ -135,14 +141,9 @@ export default function SnakeGame() {
   }, [draw]);
 
   /* ── start / reset ────────────────────────────────────────── */
-  const startGame = useCallback(() => {
+  const startGame = useCallback((cols = state.current.cols, rows = state.current.rows) => {
     if (interval.current) clearInterval(interval.current);
-    state.current = {
-      snake: INIT_SNAKE.map((p) => ({ ...p })),
-      dir: "RIGHT", next: "RIGHT",
-      apple: { x: 26, y: 11 },
-      alive: true, going: true,
-    };
+    state.current = initialGame(cols, rows, true);
     setScore(0);
     setPhase("playing");
     draw();
@@ -150,23 +151,19 @@ export default function SnakeGame() {
   }, [step, draw]);
 
   const handleMobilePlay = useCallback(() => {
-    setMobileExpanded(true);
-    startGame();
+    const { width, height } = window.visualViewport ?? { width: window.innerWidth, height: window.innerHeight };
+    const rows = Math.max(8, Math.floor((height - MOBILE_HEADER_HEIGHT) / (width / MOBILE_COLS)));
+    setMobileRows(rows);
+    startGame(MOBILE_COLS, rows);
   }, [startGame]);
 
   const handleMobileClose = useCallback(() => {
     if (interval.current) clearInterval(interval.current);
-    state.current = {
-      snake: INIT_SNAKE.map((p) => ({ ...p })),
-      dir: "RIGHT", next: "RIGHT",
-      apple: { x: 26, y: 11 },
-      alive: true, going: false,
-    };
+    state.current = initialGame();
     setScore(0);
     setPhase("idle");
-    setMobileExpanded(false);
-    draw();
-  }, [draw]);
+    setMobileRows(0);
+  }, []);
 
   /* ── steer ────────────────────────────────────────────────── */
   const steer = useCallback((dir: Dir) => {
@@ -188,31 +185,25 @@ export default function SnakeGame() {
   }, [steer]);
 
   /* ── touch ────────────────────────────────────────────────── */
-  useEffect(() => {
-    const onStart = (e: TouchEvent) => {
-      touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    };
-    const onEnd = (e: TouchEvent) => {
-      const dx = e.changedTouches[0].clientX - touchStart.current.x;
-      const dy = e.changedTouches[0].clientY - touchStart.current.y;
-      if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-      if (Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? "RIGHT" : "LEFT");
-      else steer(dy > 0 ? "DOWN" : "UP");
-    };
-    const el = cvs.current;
-    el?.addEventListener("touchstart", onStart, { passive: true });
-    el?.addEventListener("touchend", onEnd, { passive: true });
-    return () => {
-      el?.removeEventListener("touchstart", onStart);
-      el?.removeEventListener("touchend", onEnd);
-    };
-  }, [steer]);
+  const onTouchStart = (e: TouchEvent) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const dx = e.changedTouches[0].clientX - touchStart.current.x;
+    const dy = e.changedTouches[0].clientY - touchStart.current.y;
+    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
+    if (Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? "RIGHT" : "LEFT");
+    else steer(dy > 0 ? "DOWN" : "UP");
+  };
 
   /* ── init draw ────────────────────────────────────────────── */
-  useEffect(() => {
+  useLayoutEffect(() => {
     draw();
+  }, [draw, mobileRows]);
+
+  useEffect(() => {
     return () => { if (interval.current) clearInterval(interval.current); };
-  }, [draw]);
+  }, []);
 
   /* ── audio ───────────────────────────────────────────── */
   useEffect(() => {
@@ -225,20 +216,22 @@ export default function SnakeGame() {
     mutedRef.current = muted;
   }, [muted]);
 
-  const W = COLS * CELL; // 544
-  const H = ROWS * CELL; // 352
+  const W = (mobileExpanded ? MOBILE_COLS : COLS) * CELL;
+  const H = (mobileExpanded ? mobileRows : ROWS) * CELL;
 
-  return (
+  const game = (
     <div
       style={mobileExpanded ? {
         position: "fixed",
         inset: 0,
-        zIndex: 50,
+        zIndex: 120,
         background: "var(--color-surface-dark)",
-        padding: "var(--space-4)",
+        paddingTop: "env(safe-area-inset-top)",
+        paddingBottom: "env(safe-area-inset-bottom)",
+        paddingLeft: "env(safe-area-inset-left)",
+        paddingRight: "env(safe-area-inset-right)",
         display: "flex",
         flexDirection: "column",
-        gap: "var(--space-5)",
       } : {
         background: "var(--color-surface-dark)",
         width: 634,
@@ -251,7 +244,10 @@ export default function SnakeGame() {
       }}
     >
       {/* ── header ── */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        ...(mobileExpanded ? { height: MOBILE_HEADER_HEIGHT, flexShrink: 0, paddingInline: 16 } : {}),
+      }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {/* mini apple */}
           <svg width="35" height="32" viewBox="310 665 1090 1015" aria-hidden="true">
@@ -291,7 +287,7 @@ export default function SnakeGame() {
             aria-label={muted ? "Unmute" : "Mute"}
             style={{
               background: "none", border: "none", cursor: "pointer",
-              opacity: 0.6, color: "var(--primitive-white)", padding: 0, lineHeight: 0,
+              opacity: 0.6, color: "var(--primitive-white)", padding: mobileExpanded ? 10 : 0, lineHeight: 0,
             }}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -318,7 +314,7 @@ export default function SnakeGame() {
               aria-label="Close game"
               style={{
                 background: "none", border: "none", cursor: "pointer",
-                opacity: 0.6, color: "var(--primitive-white)", padding: 0, lineHeight: 0,
+                opacity: 0.6, color: "var(--primitive-white)", padding: 10, lineHeight: 0,
               }}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -332,29 +328,39 @@ export default function SnakeGame() {
       </div>
 
       {/* ── game canvas ── */}
-      <div style={{
-        padding: mobileExpanded ? 0 : "1rem",
-        display: "flex",
-        justifyContent: "center",
-        flex: mobileExpanded ? 1 : undefined,
-        alignItems: mobileExpanded ? "center" : undefined,
-      }}>
+      <div
+        onTouchStart={mobileExpanded ? onTouchStart : undefined}
+        onTouchEnd={mobileExpanded ? onTouchEnd : undefined}
+        style={{
+          padding: mobileExpanded ? 0 : "1rem",
+          display: "flex",
+          justifyContent: "center",
+          flex: mobileExpanded ? 1 : undefined,
+          minHeight: mobileExpanded ? 0 : undefined,
+          background: mobileExpanded ? "#1e1e1e" : undefined,
+          touchAction: mobileExpanded ? "none" : undefined,
+        }}
+      >
         <div style={{
           position: "relative",
           width: "100%",
-          ...(mobileExpanded ? { aspectRatio: `${W} / ${H}` } : {}),
         }}>
           {/* canvas — dimmed on mobile idle to sit behind Play button */}
-          <div className={phase === "idle" && !mobileExpanded ? "opacity-50 md:opacity-100" : ""}>
+          <div
+            className={phase === "idle" && !mobileExpanded ? "opacity-50 md:opacity-100" : ""}
+            style={{ height: mobileExpanded ? "100%" : undefined }}
+          >
             <canvas
               ref={cvs}
               width={W}
               height={H}
+              onTouchStart={mobileExpanded ? undefined : onTouchStart}
+              onTouchEnd={mobileExpanded ? undefined : onTouchEnd}
               style={{
                 display: "block",
                 width: "100%",
                 height: "auto",
-                ...(mobileExpanded ? { height: "100%" } : {}),
+                ...(mobileExpanded ? { height: "100%", objectFit: "contain" } : {}),
               }}
             />
           </div>
@@ -381,6 +387,7 @@ export default function SnakeGame() {
                   cursor: "pointer",
                   background: "rgba(35,35,35,0.8)",
                   borderRadius: "var(--radius-sm)",
+                  minHeight: 44,
                 }}
               >
                 Play
@@ -422,12 +429,13 @@ export default function SnakeGame() {
                 Score: {score}
               </span>
               <button
-                onClick={startGame}
+                onClick={() => startGame()}
                 style={{
                   fontFamily: "var(--font-mono)", fontSize: "var(--text-xxs)", color: "var(--primitive-white)",
                   textTransform: "uppercase", letterSpacing: "var(--tracking-wider)",
                   border: "1px solid rgba(255,255,255,0.25)",
                   padding: "var(--space-2) var(--space-5)", cursor: "pointer", background: "transparent",
+                  minHeight: mobileExpanded ? 44 : undefined,
                 }}
               >
                 Play again
@@ -438,4 +446,6 @@ export default function SnakeGame() {
       </div>
     </div>
   );
+
+  return mobileExpanded ? createPortal(game, document.body) : game;
 }

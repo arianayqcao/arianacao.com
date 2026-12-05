@@ -328,6 +328,8 @@ const LOVE_PHOTO_LAYOUT: Record<string, { left: number; top: number; width: numb
 export default function Home() {
   const [photoOffsets, setPhotoOffsets] = useState<Record<string, { x: number; y: number }>>({});
   const [draggingPhoto, setDraggingPhoto] = useState<string | null>(null);
+  const [hoveredLoveText, setHoveredLoveText] = useState<string | null>(null);
+  const [hoveredLovePhoto, setHoveredLovePhoto] = useState<string | null>(null);
   const photoDrag = useRef<{ file: string; x: number; y: number; offsetX: number; offsetY: number } | null>(null);
   const caseStudyGrid = useRef<HTMLDivElement>(null);
 
@@ -802,6 +804,8 @@ export default function Home() {
                     files.map((file, i) => {
                       const offset = photoOffsets[file] ?? { x: 0, y: 0 };
                       const layout = LOVE_PHOTO_LAYOUT[file];
+                      const isMatch = hoveredLoveText === love;
+                      const scale = hoveredLoveText === null ? 1 : isMatch ? 1.25 : 0.9;
 
                       return (
                         <div
@@ -811,9 +815,15 @@ export default function Home() {
                             left: `${layout.left}%`,
                             top: `${layout.top}%`,
                             width: `${layout.width}%`,
-                            zIndex: draggingPhoto === file ? 50 : i + 1,
+                            zIndex: draggingPhoto === file ? 50 : (isMatch ? 10 : 0) + i + 1,
                             transform: `translate(${offset.x}px, ${offset.y}px) rotate(${layout.rotate}deg)`,
                             touchAction: "none",
+                          }}
+                          onPointerEnter={(event) => {
+                            if (event.pointerType === "mouse") setHoveredLovePhoto(love);
+                          }}
+                          onPointerLeave={(event) => {
+                            if (event.pointerType === "mouse") setHoveredLovePhoto(null);
                           }}
                           onPointerDown={(event) => {
                             event.currentTarget.setPointerCapture(event.pointerId);
@@ -843,7 +853,8 @@ export default function Home() {
                             width={LOVE_PHOTO_DIMENSIONS[file][0]}
                             height={LOVE_PHOTO_DIMENSIONS[file][1]}
                             draggable={false}
-                            className="block h-auto w-full pointer-events-none shadow-lg"
+                            className="block h-auto w-full pointer-events-none shadow-lg transition-transform duration-200 motion-reduce:transition-none"
+                            style={{ transform: `scale(${scale})` }}
                           />
                         </div>
                       );
@@ -874,7 +885,7 @@ export default function Home() {
                       lineHeight: "var(--leading-snug)",
                     }}
                   >
-                    Loves
+                    Loves &lt;3
                   </span>
                   <div
                     className="flex flex-col gap-1"
@@ -890,7 +901,15 @@ export default function Home() {
                       <span
                         key={item}
                         tabIndex={0}
-                        className="cursor-pointer hover:text-lime-600 focus:text-lime-600"
+                        className={`cursor-pointer hover:text-lime-600 focus:text-lime-600 ${hoveredLovePhoto === item ? "text-lime-600" : ""}`}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === "mouse" && LOVE_PHOTOS[item]?.length) {
+                            setHoveredLoveText(item);
+                          }
+                        }}
+                        onPointerLeave={(event) => {
+                          if (event.pointerType === "mouse") setHoveredLoveText(null);
+                        }}
                       >
                         {item}
                       </span>

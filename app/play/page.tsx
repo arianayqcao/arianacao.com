@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import PlayVideo from "./PlayVideo";
 
 /* ─── data ──────────────────────────────────────────────────────── */
 
@@ -26,55 +27,55 @@ const PLAY_ITEMS: PlayItem[] = [
     id: "gradient-map",
     title: "cold. icy.",
     description: "A cool-toned study made with Figma shaders and a gradient map.",
-    media: { kind: "image", src: "/images/Play/Gradient Map.png", aspect: "1080 / 1350" },
+    media: { kind: "image", src: "/images/Play/Gradient Map.webp", aspect: "1080 / 1350" },
   },
   {
     id: "liquid-chrome-shader",
     title: "liquid chrome",
     description: "Sculptural chrome forms made with Figma shaders.",
-    media: { kind: "image", src: "/images/Play/liquid-chrome-shader-experiment.png", aspect: "1200 / 1200" },
+    media: { kind: "image", src: "/images/Play/liquid-chrome-shader-experiment.webp", aspect: "1200 / 1200" },
   },
   {
     id: "shader-slice",
     title: "shader slices",
     description: "A warm light study exploring sliced gradients with Figma shaders.",
-    media: { kind: "image", src: "/images/Play/shader-slice-experiment.png", aspect: "1350 / 900" },
+    media: { kind: "image", src: "/images/Play/shader-slice-experiment.webp", aspect: "1350 / 900" },
   },
   {
     id: "topographic-map",
     title: "topographic map",
     description: "A flowing contour-line study made with Figma shaders.",
-    media: { kind: "image", src: "/images/Play/Topographic Map.png", aspect: "1080 / 1350" },
+    media: { kind: "image", src: "/images/Play/Topographic Map.webp", aspect: "1080 / 1350" },
   },
   {
     id: "glowing-fluffy-flowers",
     title: "glowing fluffy flowers",
     description: "playing around with Figma gradients & shadows",
-    media: { kind: "image", src: "/images/Play/fluffy-flower.jpg", aspect: "727 / 649" },
+    media: { kind: "image", src: "/images/Play/fluffy-flower.webp", aspect: "727 / 649" },
   },
   {
     id: "can-you-see-me",
     title: "can you see me?",
     description: "created in AfterEffects",
-    media: { kind: "video", src: "/videos/can_you_see_me.mp4", aspect: "1920 / 1080" },
+    media: { kind: "video", src: "/videos/can_you_see_me.webm", aspect: "1920 / 1080" },
   },
   {
     id: "charged-up-tshirt",
     title: "Charged Up! T-Shirt 2022-2023 Design",
     description: "robotics team merchandise for mario kart-themed FRC competition.",
-    media: { kind: "image", src: "/images/Play/charged-up-tshirt.png", aspect: "696 / 900" },
+    media: { kind: "image", src: "/images/Play/charged-up-tshirt.webp", aspect: "696 / 900" },
   },
   {
     id: "glowing-orb",
     title: "glowing orb",
     description: "Created in AfterEffects",
-    media: { kind: "video", src: "/videos/glowing_orb.mp4", aspect: "1920 / 1920" },
+    media: { kind: "video", src: "/videos/glowing_orb.webm", aspect: "1920 / 1920" },
   },
   {
     id: "rough",
     title: "“rough”",
     description: "created in Illustrator with texture effects",
-    media: { kind: "image", src: "/images/Play/rough-design.png", aspect: "2550 / 3300" },
+    media: { kind: "image", src: "/images/Play/rough-design.webp", aspect: "2550 / 3300" },
   },
   {
     id: "digital-animation",
@@ -87,38 +88,38 @@ const PLAY_ITEMS: PlayItem[] = [
     id: "still-art",
     title: "still art & light study",
     description: "created in Procreate",
-    media: { kind: "image", src: "/images/Play/still-art-light-study.jpg", aspect: "346 / 448" },
+    media: { kind: "image", src: "/images/Play/still-art-light-study.webp", aspect: "346 / 448" },
   },
   {
     id: "informatics-tshirt",
     title: "informatics t-shirt design",
     description: "created for the Informatics Undergraduate Association (IUGA).",
-    media: { kind: "image", src: "/images/Play/iuga-tshirt.png", aspect: "3414 / 4096" },
+    media: { kind: "image", src: "/images/Play/iuga-tshirt.webp", aspect: "3414 / 4096" },
   },
   {
     id: "and-or",
     title: "and/or",
     description: "animation for student film around cultural, intergenerational love languages, using procreate. click to view full video.",
-    media: { kind: "video", src: "/videos/and_or.mp4", aspect: "2368 / 1644" },
+    media: { kind: "video", src: "/videos/and_or.webm", aspect: "2368 / 1644" },
     url: "https://drive.google.com/file/d/1QINSH5ljeVVBQkROGAZ4oOWu3Y20yA6S/view?usp=sharing",
   },
   {
     id: "abyss",
     title: "abyss",
     description: "conceptual art. whale maybe?",
-    media: { kind: "image", src: "/images/Play/abyss.png", aspect: "400 / 398.41" },
+    media: { kind: "image", src: "/images/Play/abyss.webp", aspect: "400 / 398.41" },
   },
   {
     id: "did-you-play-today-poster",
     title: "did you play today? conceptual poster",
     description: "played around with Figma shaders and shader fills: lens distortion, warp, and water caustic.",
-    media: { kind: "image", src: "/images/Play/did-you-play-today.png", aspect: "820 / 1210" },
+    media: { kind: "image", src: "/images/Play/did-you-play-today.webp", aspect: "820 / 1210" },
   },
   {
     id: "team8-logo-animation",
     title: "Team 8 Logo Animation",
     description: "Custom animation for Paly Robotics Team 8 using Adobe Illustrator, AfterEffects, and Premiere Pro. Sound up!",
-    media: { kind: "video", src: "/videos/team-8-logo-animation.mp4", aspect: "1388 / 780" },
+    media: { kind: "video", src: "/videos/team-8-logo-animation.webm", aspect: "1388 / 780" },
   },
   {
     id: "smiski-cafe-popup",
@@ -127,9 +128,9 @@ const PLAY_ITEMS: PlayItem[] = [
     media: {
       kind: "grid3",
       src: [
-        "/images/Play/atd-cafe-post-3-menu.png",
-        "/images/Play/atd-cafe-post-2-photobooth.png",
-        "/images/Play/atd-cafe-post-1.png",
+        "/images/Play/atd-cafe-post-3-menu.webp",
+        "/images/Play/atd-cafe-post-2-photobooth.webp",
+        "/images/Play/atd-cafe-post-1.webp",
       ],
       aspect: "1081 / 1350",
     },
@@ -138,13 +139,13 @@ const PLAY_ITEMS: PlayItem[] = [
     id: "alvaldi-tshirt",
     title: "Alvaldi T-Shirt 2022-2023 Design",
     description: "Traced design using pen tool of CAD of Team 8\nrobot: 'Alvaldi' using Adobe Illustrator for FRC.",
-    media: { kind: "image", src: "/images/Play/Alvaldi-CAD-Shirt.png", aspect: "1083 / 1082" },
+    media: { kind: "image", src: "/images/Play/Alvaldi-CAD-Shirt.webp", aspect: "1083 / 1082" },
   },
   {
     id: "interact-hippos-tshirt",
     title: "Interact 5170 Area 13 Hippity Hoppity Hippos T-Shirt 2022-2023 \nDesign",
     description: "t-shirt design created for international community service organization.",
-    media: { kind: "image", src: "/images/Play/interact-hippos-tshirt.png", aspect: "462 / 630" },
+    media: { kind: "image", src: "/images/Play/interact-hippos-tshirt.webp", aspect: "462 / 630" },
   },
 ];
 
@@ -170,7 +171,7 @@ function PlayCardMedia({ title, media, overlayPlayIcon }: { title: string; media
       <div className="flex w-full overflow-hidden media-clip">
         {media.src.map((src, i) => (
           <div key={src} className="relative w-1/3 shrink-0" style={{ aspectRatio: media.aspect }}>
-            <Image src={src} alt={`${title} — photo ${i + 1} of ${media.src.length}`} fill sizes="(max-width: 768px) 33vw, 11vw" className="object-cover" />
+            <Image src={src} alt={`${title} — photo ${i + 1} of ${media.src.length}`} fill unoptimized className="object-cover" />
           </div>
         ))}
       </div>
@@ -183,6 +184,7 @@ function PlayCardMedia({ title, media, overlayPlayIcon }: { title: string; media
         <iframe
           src={media.src}
           title={title}
+          loading="lazy"
           frameBorder="0"
           className="absolute inset-0 size-full"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -190,23 +192,14 @@ function PlayCardMedia({ title, media, overlayPlayIcon }: { title: string; media
           allowFullScreen
         />
       ) : media.kind === "video" ? (
-        <video
-          src={media.src}
-          aria-label={title}
-          className="absolute inset-0 size-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-        />
+        <PlayVideo src={media.src} title={title} />
       ) : (
-        <Image src={media.src} alt={title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+        <Image src={media.src} alt={title} fill unoptimized className="object-cover" />
       )}
       {overlayPlayIcon && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/images/Play/play-icon.svg"
+          src="/images/Play/play-icon.webp"
           alt=""
           aria-hidden="true"
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -296,7 +289,7 @@ export default function PlayPage() {
             </span>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/Play/play-header-icon.svg" alt="" aria-hidden="true" width={40} height={40} />
+          <img src="/images/Play/play-header-icon.webp" alt="" aria-hidden="true" width={40} height={40} />
         </section>
 
         {/* Three stacked columns on desktop; the same columns stack on mobile. */}
