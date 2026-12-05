@@ -142,7 +142,7 @@ export default function AboutPage() {
                     fontWeight: 700,
                     fontSize: 36,
                     lineHeight: "normal",
-                    color: "black",
+                    color: "var(--color-text)",
                   }}
                 >
                   I&apos;m Ariana!
@@ -153,7 +153,7 @@ export default function AboutPage() {
                     fontWeight: 400,
                     fontSize: 16,
                     lineHeight: "normal",
-                    color: "black",
+                    color: "var(--color-text)",
                   }}
                 >
                   <p>Student at UW-Seattle, from the Bay Area.</p>
@@ -200,7 +200,7 @@ export default function AboutPage() {
                     fontWeight: 700,
                     fontSize: 18,
                     lineHeight: "normal",
-                    color: "black",
+                    color: "var(--color-text)",
                   }}
                 >
                   Experience
@@ -235,7 +235,7 @@ export default function AboutPage() {
                     fontWeight: 700,
                     fontSize: 18,
                     lineHeight: "normal",
-                    color: "black",
+                    color: "var(--color-text)",
                   }}
                 >
                   Education
@@ -304,7 +304,7 @@ export default function AboutPage() {
                   fontSize: 32,
                   letterSpacing: "-0.24px",
                   lineHeight: "33.6px",
-                  color: "black",
+                  color: "var(--color-text)",
                 }}
               >
                 Littles from my life: things I&apos;ve cooked, places I&apos;ve been.
@@ -355,7 +355,7 @@ export default function AboutPage() {
               fontSize: 24,
               letterSpacing: "-0.24px",
               lineHeight: "33.6px",
-              color: "black",
+              color: "var(--color-text)",
             }}
           >
             What I&apos;ve been listening to lately

@@ -62,7 +62,7 @@ function FeaturedCoverCard({
     !card.disableHoverTextChange && isHovering && card.textDark
       ? "#fff"
       : card.textDark
-      ? "#000"
+      ? "var(--color-text)"
       : "#fff";
   const descriptionColor =
     !card.disableHoverTextChange && isHovering && card.textDark
@@ -161,7 +161,7 @@ const SPUR_CARD: FeaturedCard = {
     "Creative inspiration is often saved impulsively, quickly forgotten, and turns into digital clutter. Won DFA Best Research-Driven Impact Award.",
   href: "/work/spur",
   cursor: "view-case-study",
-  bg: "var(--primitive-black)",
+  bg: "#000",
   gradient: DARK_GRADIENT,
   aspectRatio: "1 / 1",
   textClearancePx: 190,
@@ -491,7 +491,7 @@ export default function Home() {
                     fontFamily: "var(--font-primary)",
                     fontWeight: "var(--weight-bold)",
                     fontSize: "var(--text-2xl)",
-                    color: "#000",
+                    color: "var(--color-text)",
                     lineHeight: "40px",
                     margin: 0,
                   }}
@@ -504,7 +504,7 @@ export default function Home() {
                     fontFamily: "var(--font-primary)",
                     fontWeight: "var(--weight-regular)",
                     fontSize: "var(--text-sm)",
-                    color: "#000",
+                    color: "var(--color-text)",
                     lineHeight: "normal",
                     display: "flex",
                     flexDirection: "column",
@@ -560,7 +560,7 @@ export default function Home() {
                 fontFamily: "var(--font-primary)",
                 fontWeight: "var(--weight-regular)",
                 fontSize: "var(--text-sm)",
-                color: "#000",
+                color: "var(--color-text)",
                 lineHeight: "normal",
               }}
               >
@@ -629,7 +629,7 @@ export default function Home() {
                           fontFamily: "var(--font-primary)",
                           fontWeight: "var(--weight-regular)",
                           fontSize: "var(--text-md)",
-                          color: "#000",
+                          color: "var(--color-text)",
                           lineHeight: "var(--leading-body)",
                         }}
                       >
@@ -641,7 +641,7 @@ export default function Home() {
                           fontFamily: "var(--font-primary)",
                           fontWeight: "var(--weight-regular)",
                           fontSize: "var(--text-md)",
-                          color: "#000",
+                          color: "var(--color-text)",
                           lineHeight: "var(--leading-body)",
                         }}
                       >
@@ -688,7 +688,7 @@ export default function Home() {
                   fontFamily: "var(--font-primary)",
                   fontWeight: "var(--weight-bold)",
                   fontSize: "var(--text-xl)",
-                  color: "#000",
+                  color: "var(--color-text)",
                   lineHeight: "var(--leading-snug)",
                   margin: "0 0 16px",
                 }}
@@ -703,7 +703,7 @@ export default function Home() {
                   fontFamily: "var(--font-primary)",
                   fontWeight: "var(--weight-regular)",
                   fontSize: "var(--text-md)",
-                  color: "#000",
+                  color: "var(--color-text)",
                   lineHeight: "var(--leading-body)",
                 }}
               >
@@ -858,7 +858,7 @@ export default function Home() {
                       fontFamily: "var(--font-primary)",
                       fontWeight: "var(--weight-regular)",
                       fontSize: "var(--text-md)",
-                      color: "#000",
+                      color: "var(--color-text)",
                       lineHeight: "var(--leading-snug)",
                     }}
                   >

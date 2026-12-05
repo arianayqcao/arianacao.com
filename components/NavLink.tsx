@@ -16,7 +16,7 @@ export default function NavLink({ href, label, className = "", style, ...rest }:
       style={{
         fontFamily: "var(--font-mono)",
         fontSize: "var(--text-xs)",
-        color: "#000",
+        color: "var(--color-text)",
         textTransform: "uppercase",
         letterSpacing: "1.2px",
         lineHeight: "16.8px",

@@ -100,7 +100,7 @@ export default function MobileMenuOverlay() {
                       style={{
                         fontFamily: "var(--font-mono)",
                         fontSize: "var(--text-sm)",
-                        color: "#000",
+                        color: "var(--color-text)",
                         textTransform: "uppercase",
                         padding: "4px 8px",
                         lineHeight: "16px",
@@ -120,7 +120,7 @@ export default function MobileMenuOverlay() {
                     style={{
                       fontFamily: "var(--font-mono)",
                       fontSize: "var(--text-sm)",
-                      color: "#000",
+                      color: "var(--color-text)",
                       textTransform: "uppercase",
                       padding: "4px 8px",
                       lineHeight: "16px",

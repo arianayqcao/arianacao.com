@@ -227,7 +227,7 @@ function PlayCard({ item }: { item: PlayItem }) {
         fontFamily: "var(--font-primary)",
         fontWeight: "var(--weight-semibold)",
         fontSize: "var(--text-sm)",
-        color: "#000",
+        color: "var(--color-text)",
         lineHeight: "normal",
         whiteSpace: "pre-line",
       }}
@@ -275,7 +275,7 @@ export default function PlayPage() {
                 fontFamily: "var(--font-primary)",
                 fontWeight: "var(--weight-bold)",
                 fontSize: "var(--text-2xl)",
-                color: "#000",
+                color: "var(--color-text)",
                 letterSpacing: "-0.64px",
                 lineHeight: "41.6px",
                 margin: 0,
@@ -287,7 +287,7 @@ export default function PlayPage() {
               style={{
                 fontFamily: "var(--font-mono)",
                 fontSize: "var(--text-xs)",
-                color: "#000",
+                color: "var(--color-text)",
                 letterSpacing: "1.2px",
                 lineHeight: "16.8px",
               }}

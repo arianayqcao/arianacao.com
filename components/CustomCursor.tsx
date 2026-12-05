@@ -154,7 +154,7 @@ export default function CustomCursor() {
             fontFamily:    "var(--font-mono)",
             fontSize:      "var(--text-xs)",
             lineHeight:    "16px",
-            color:         "var(--primitive-black)",
+            color:         "var(--color-text)",
             textTransform: "uppercase",
             whiteSpace:    "nowrap",
           }}
