@@ -1,10 +1,10 @@
-import { pageMetadata, portfolioPages, siteName, siteUrl } from "@/lib/seo";
+import { pageMetadata, portfolioPages, siteDescription, siteName, siteUrl } from "@/lib/seo";
 import HomePage from "./HomePage";
 
 export const metadata = pageMetadata(
   portfolioPages.home,
   "Ariana Cao | Product Designer in Seattle",
-  "Ariana Cao is a product designer who builds like an engineer, thinks like a founder, and prototypes like a kid. Based in Seattle, WA. · Informatics @ UW / Campus Leader @ Figma / Design Lead @ DubHacks / Spur · World Studios ’26 / DubCoin System · DubHacks",
+  siteDescription,
 );
 
 const website = {

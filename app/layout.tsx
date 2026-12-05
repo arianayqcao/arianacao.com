@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import CustomCursor from "@/components/CustomCursor";
-import { siteName, siteUrl } from "@/lib/seo";
+import { siteDescription, siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -22,6 +22,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: siteName,
+  description: siteDescription,
 };
 
 export default function RootLayout({

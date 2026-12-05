@@ -537,22 +537,23 @@ export default function Home() {
                   }}
                 >
                   <p style={{ margin: 0 }}>
-                    My friends know me for being a deep advocate for kids'
+                    My friends know me for being a deep advocate for kids&apos;
                     books and shows like Bluey. 
                   </p>
                   <p style={{ margin: 0 }}>
-                    It's because they prove play isn’t just for early childhood. It's 
+                    It&apos;s because they prove play isn’t just for early childhood. It&apos;s 
                     fundamental to how we learn, explore complex ideas, connect with others, 
                     at every age, without fear of breaking things. Because of this, I always want to design by:
                   </p>
                   <p style={{ margin: 0 }}>
                     
                   </p>
-                  <img 
-                    src="strive-to-design-post-its.svg" 
+                  <Image 
+                    src="/images/strive-to-design-post-its.svg"
                     alt="post-it notes with making mistakes early 
                     sweating the tiny details
-                    poking at constraints" />
+                    poking at constraints"
+                  />
                   {/* <p style={{ margin: 0 }}>
                     Above all, I a commitment to inclusive, women- and minority- centered tech to every team I
                     join.

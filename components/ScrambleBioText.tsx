@@ -14,7 +14,7 @@ const bioDetails = [
   },
   {
     logo: "/logos/hero-bio-subtitle/uw-logo.png",
-    label: "University of Washington",
+    label: "University of Washington - Seattle",
     alt: "",
   },
   {
