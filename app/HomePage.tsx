@@ -16,7 +16,7 @@ import Footer from "@/components/Footer";
 interface FeaturedCard {
   eyebrow: string;
   title: string;
-  description: string;
+  // description: string;
   href: string;
   cursor: string;
   bg: string;
@@ -167,10 +167,8 @@ const LIGHT_GRADIENT =
   "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.06) 100%)";
 
 const SPUR_CARD: FeaturedCard = {
-  eyebrow: "Design for America · 2026",
-  title: "Spur",
-  description:
-    "Creative inspiration is often saved impulsively, quickly forgotten, and turns into digital clutter. Won DFA Best Research-Driven Impact Award.",
+  eyebrow: "Design for America · 2026 · Won Best Research-Driven Impact Award.",
+  title: "Stop losing the design inspiration you save.",
   href: "/work/spur",
   cursor: "view-case-study",
   bg: "var(--primitive-pure-black)",
@@ -182,10 +180,8 @@ const SPUR_CARD: FeaturedCard = {
 };
 
 const DUBCOIN_CARD: FeaturedCard = {
-  eyebrow: "DubHacks · 2026",
-  title: "DubCoin Reward System",
-  description:
-    "Redesigning the DubCoin experience and DubCoin distribution system.",
+  eyebrow: "DubHacks · 2026 · Shipped · Product Design Lead",
+  title: "A faster way to hand out prizes at a hackathon.",
   href: "/work/dubcoin-system",
   cursor: "view-case-study",
   bg: "var(--primitive-hot-pink)",
