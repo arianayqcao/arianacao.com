@@ -99,7 +99,7 @@ function FeaturedCoverCard({
           style={{
             fontFamily: "var(--font-primary)",
             fontWeight: "var(--weight-bold)",
-            fontSize: "var(--text-24)",
+            fontSize: "var(--text-xl)",
             color: titleColor,
             lineHeight: "normal",
           }}
@@ -112,7 +112,7 @@ function FeaturedCoverCard({
             fontWeight: "var(--weight-regular)",
             fontSize: "var(--text-md)",
             color: descriptionColor,
-            lineHeight: "var(--leading-body)",
+            lineHeight: "var(--leading-normal)",
           }}
         >
           {card.description}
