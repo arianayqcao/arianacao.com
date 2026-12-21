@@ -106,7 +106,7 @@ function FeaturedCoverCard({
         >
           {card.title}
         </span>
-        <span
+        {/* <span
           style={{
             fontFamily: "var(--font-primary)",
             fontWeight: "var(--weight-regular)",
@@ -116,7 +116,7 @@ function FeaturedCoverCard({
           }}
         >
           {card.description}
-        </span>
+        </span> */}
       </div>
     </>
   );
