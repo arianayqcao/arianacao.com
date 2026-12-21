@@ -99,7 +99,7 @@ function FeaturedCoverCard({
           style={{
             fontFamily: "var(--font-primary)",
             fontWeight: "var(--weight-bold)",
-            fontSize: "var(--text-xl)",
+            fontSize: "var(--text-24)",
             color: titleColor,
             lineHeight: "normal",
           }}
