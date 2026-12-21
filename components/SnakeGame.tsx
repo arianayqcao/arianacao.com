@@ -395,14 +395,14 @@ export default function SnakeGame() {
             </div>
           )}
 
-          {/* desktop idle hint */}
+          {/* desktop idle hint: sits in the top half, just above the snake row */}
           {phase === "idle" && (
             <div
               className="hidden md:flex"
               style={{
-                position: "absolute", inset: 0,
+                position: "absolute", inset: "0 0 50% 0", paddingBottom: "var(--space-3)",
                 flexDirection: "column",
-                alignItems: "center", justifyContent: "center", gap: 6,
+                alignItems: "center", justifyContent: "flex-end", gap: 6,
                 fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.35)",
                 fontSize: "var(--text-xxs)", textTransform: "uppercase", letterSpacing: "var(--tracking-wider)",
                 textAlign: "center", pointerEvents: "none",
