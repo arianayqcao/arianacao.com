@@ -82,9 +82,14 @@ function FeaturedCoverCard({
 
       <div
         className="absolute bottom-0 left-0 w-full flex flex-col select-text"
-        style={{ padding: "var(--space-4)", gap: "var(--space-1)", background: card.gradient }}
+        style={{ padding: "var(--space-4)", background: card.gradient }}
       >
+        {/* Text overrides the card's pill cursor. self-start keeps the I-beam to
+            the text's own width; spacing is padding, not gap, so the pill
+            doesn't flash between lines. */}
         <span
+          data-cursor="text-small"
+          className="self-start"
           style={{
             fontFamily: "var(--font-mono)",
             fontSize: "var(--text-xxs)",
@@ -96,7 +101,10 @@ function FeaturedCoverCard({
           {card.eyebrow}
         </span>
         <span
+          data-cursor="text-medium"
+          className="self-start"
           style={{
+            paddingTop: "var(--space-1)",
             fontFamily: "var(--font-primary)",
             fontWeight: "var(--weight-bold)",
             fontSize: "var(--text-xl)",
@@ -107,7 +115,10 @@ function FeaturedCoverCard({
           {card.title}
         </span>
         <span
+          data-cursor="text-regular"
+          className="self-start"
           style={{
+            paddingTop: "var(--space-1)",
             fontFamily: "var(--font-primary)",
             fontWeight: "var(--weight-regular)",
             fontSize: "var(--text-md)",
@@ -551,6 +562,8 @@ export default function Home() {
                     alt="post-it notes with making mistakes early 
                     sweating the tiny details
                     poking at constraints"
+                    width={544}
+                    height={198}
                   />
                   {/* <p style={{ margin: 0 }}>
                     Above all, I a commitment to inclusive, women- and minority- centered tech to every team I
