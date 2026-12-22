@@ -18,7 +18,7 @@ export function pageMetadata(
   path: (typeof portfolioPages)[keyof typeof portfolioPages],
   title: string,
   description: string,
-  image = { url: "/images/about/hero-portrait.png", alt: "Portrait of Ariana Cao" },
+  image = { url: "/link-preview.png", alt: "Ariana Cao’s portfolio homepage, with a caterpillar on a large red apple" },
 ): Metadata {
   return {
     title,
