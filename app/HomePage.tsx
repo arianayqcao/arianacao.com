@@ -180,7 +180,7 @@ const LIGHT_GRADIENT =
 const SPUR_CARD: FeaturedCard = {
   eyebrow: "Design for America · 2026 · Won Best Research-Driven Impact Award.",
   title: "Stop losing the design inspiration you save.",
-  description: "Creative inspiration is often saved impulsively, quickly forgotten, and turns into digital clutter.",
+  description: "Creative inspiration is often saved impulsively, and turned into digital clutter.",
   href: "/work/spur",
   cursor: "view-case-study",
   bg: "var(--primitive-pure-black)",
@@ -194,7 +194,7 @@ const SPUR_CARD: FeaturedCard = {
 const DUBCOIN_CARD: FeaturedCard = {
   eyebrow: "DubHacks · 2026 · Shipped · Product Design Lead",
   title: "A faster way to hand out prizes at a hackathon.",
-  description: "Redesigning the DubCoin experience and DubCoin distribution system for the largest hackathon in the PNW.",
+  description: "Redesigning the DubCoin experience for the largest hackathon in the PNW.",
   href: "/work/dubcoin-system",
   cursor: "view-case-study",
   bg: "var(--primitive-hot-pink)",
