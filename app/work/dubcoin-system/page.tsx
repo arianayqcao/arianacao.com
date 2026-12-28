@@ -1,762 +1,448 @@
 import Image from "next/image";
-import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
-import Footer from "@/components/Footer";
-import CaseStudyScrollFade from "@/components/CaseStudyScrollFade";
+import {
+  CaseStudyLayout,
+  Compare,
+  Extra,
+  Feature,
+  Intro,
+  Media,
+  Picture,
+  Section,
+  Stats,
+} from "@/components/case-study/CaseStudy";
+import Clip from "@/components/case-study/Clip";
 import { pageMetadata, portfolioPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   portfolioPages.dubcoin,
   "DubHacks DubCoin | Product Design Case Study by Ariana Cao",
-  "Explore Ariana Cao’s DubHacks case study, from shipping an attendee profile to redesigning the DubCoin prize redemption experience.",
+  "How Ariana Cao helped take DubHacks prize redemption from two hours over schedule to on time, then redesigned the hacker dashboard around what people use most.",
   { url: "/images/DubCoin/dubcoins-hero.png", alt: "DubHacks DubCoin prize redemption interface" },
 );
 
 const sections = [
-  ["context", "Context"],
-  ["insights", "Insights"],
-  ["version-one", "Version 1"],
-  ["learnings", "What we learned"],
-  ["final-solution", "Final Solution"],
+  ["problem", "Problem"],
+  ["options", "Three options"],
+  ["release", "At the event"],
+  ["redesign", "Redesign"],
+  ["final-solution", "Final design"],
   ["outcome", "Outcome"],
   ["reflection", "Reflection"],
-  ["next-steps", "Next steps"],
 ] as const;
 
-const impact = [
+const ISSUES = [
   {
-    value: "78%",
-    label: "adoption of the hacker profile",
+    title: "Manual",
+    description: "Someone had to edit the spreadsheet by hand for every prize.",
   },
   {
-    value: "3 hrs to 1 hr",
-    label: "reduction in prize redemption time",
+    title: "Hidden",
+    description: "Hackers couldn’t see their own balance, so they had to ask staff.",
   },
   {
-    value: "~1,000",
-    label: "users, including participants and staff",
-  },
-];
-
-const stats = [
-  {
-    value: "~3 hrs",
-    label: "of a 36-hour hackathon spent on prize redemption in 2024",
-  },
-  {
-    value: "Five",
-    label: "staff members editing the same Excel sheet at once",
-  },
-  {
-    value: "17%",
-    label: "of 2025 hackers added a bio, LinkedIn, or GitHub",
+    title: "Disconnected",
+    description: "Staff matched each balance to the prizes left from memory.",
   },
 ];
 
-type Decision = {
-  title: string;
-  body: string;
-  painPoint: string;
-  media: { src: string; alt: string; viewportHeight?: boolean }[];
-};
-
-const GIF_DIR = "/images/DubCoin/final-solution-gifs";
-
-const DECISIONS: Decision[] = [
+const OPTIONS = [
   {
-    title: "Home is about information, not identity.",
-    painPoint: "Event essentials were hard to find on a profile-first home page.",
-    body: "A live countdown, event schedule, DubCoin balance, and links to DevPost and the guide bring the day’s essentials forward. Before the event, Get Started guides hackers through the setup steps.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-home-page.gif`,
-        alt: "Redesigned home page with countdown, schedule, and DubCoin balance",
-      },
-    ],
+    title: "Pick-up",
+    tag: "Not chosen",
+    description:
+      "Hackers redeem on their own device, then collect at a table. It needed pick-up waves, item caps, and staff controlling when prizes unlock.",
+    src: "/images/DubCoin/ideation-sketches-pick-up-system.jpg",
+    width: 3606,
+    height: 2909,
+    alt: "Marker storyboard of the pick-up flow: redeem on a laptop, wait for a pick-up time, then collect from staff",
   },
   {
-    title: "A sidebar makes the hub feel like a tool.",
-    painPoint: "Profile-focused navigation made event tools harder to find.",
-    body: "The top navigation became a left sidebar, a familiar pattern for a dashboard. Connect remains available for hackers who want to browse profiles or find teammates.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-sidebar.gif`,
-        alt: "Left sidebar navigation in the dashboard",
-      },
-    ],
+    title: "Typing a name",
+    tag: "Not chosen in 2025",
+    description:
+      "Staff search for each hacker in a tool built for it. Better than a spreadsheet, but it still felt manual and dated.",
+    src: "/images/DubCoin/ideation-sketches-typing.jpg",
+    width: 3777,
+    height: 2273,
+    alt: "Marker storyboard of the typing flow: staff type a hacker’s name, see their prizes, and redeem one",
   },
   {
-    title: "Hackers can show a QR code or a username.",
-    painPoint: "QR codes were slow to scan in poor lighting.",
-    body: "The mobile redeem screen offers a full-screen QR code for fast scanning, and the required Discord username in large monospaced type as a backup. Staff can read it across the table when a scan isn’t practical.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-mobile-full-screen-qr.gif`,
-        alt: "Full-screen QR code on the hacker’s phone",
-      },
-      {
-        src: `${GIF_DIR}/rough-final-solution-scroll-mobile.gif`,
-        alt: "Scrolling through the mobile redeem screen",
-      },
-    ],
-  },
-  {
-    title: "Staff can scan the code or type the name.",
-    painPoint: "Failed scans held up the prize line.",
-    body: "Scanning a hacker’s QR code pulls up their account in one step. When a scan isn’t possible, staff can type the username instead. Both paths lead to the same confirmation, so redemption works the same way either way.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-mobile-scan-qr-code.gif`,
-        alt: "Staff scanning a hacker’s QR code on mobile",
-        viewportHeight: true,
-      },
-    ],
-  },
-  {
-    title: "Search helps staff recognize the right person.",
-    painPoint: "Typos and partial names slowed account lookup.",
-    body: "Fuzzy search results include username, real name, team, and balance, so a typo or half-remembered name still finds the right hacker. A slash shortcut opens search so staff can get to a person quickly.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-hacker-fuzzy-search-staff.gif`,
-        alt: "Staff fuzzy-searching for a hacker by username",
-      },
-    ],
-  },
-  {
-    title: "A cart makes the transaction clear.",
-    painPoint: "Hackers had to work out which prizes they could afford.",
-    body: "Balance, cart total, and remaining balance stay visible together. Unaffordable and out-of-stock prizes are clearly marked, and filter chips narrow the list to what can actually be redeemed.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-filter-chips-dubcoin-prizes.gif`,
-        alt: "Filter chips narrowing the DubCoin prize list",
-      },
-    ],
-  },
-  {
-    title: "Mistakes can be undone at the table.",
-    painPoint: "Correcting a redemption interrupted the checkout flow.",
-    body: "“Recent at this table” lists the latest transactions so staff can reverse a mistake without leaving the screen.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-undo-transaction.gif`,
-        alt: "Undoing a recent DubCoin transaction",
-      },
-    ],
-  },
-  {
-    title: "Dark mode for a long event.",
-    painPoint: "Bright screens can be uncomfortable in a dim venue.",
-    body: "The dashboard supports a dark theme built from the same system, so it stays readable for hackers and staff in a dim venue.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-dark-mode.gif`,
-        alt: "Dashboard switching to dark mode",
-      },
-    ],
-  },
-  {
-    title: "A design system built with AI, directed by me.",
-    painPoint: "White text on brand pink had low contrast.",
-    body: "Figr helped generate a starting system. I directed its colors, neutral surfaces, Work Sans typography, spacing, and components. Everyday buttons use near-black because white on brand pink reaches only 3.6:1 contrast; pink is reserved for emphasis.",
-    media: [
-      {
-        src: `${GIF_DIR}/rough-final-solution-design-system-foundations.gif`,
-        alt: "Design system foundations: color, type, and spacing",
-      },
-      {
-        src: `${GIF_DIR}/rough-final-solution-design-system-components.gif`,
-        alt: "Design system components",
-      },
-    ],
+    title: "Scanning a QR code",
+    tag: "Chosen",
+    description:
+      "Staff scan a personal code to open a hacker’s account. It matched how hackers already checked in with Luma.",
+    src: "/images/DubCoin/ideation-sketch-qr-codes.jpg",
+    width: 3505,
+    height: 2876,
+    alt: "Marker storyboard of the QR flow: a hacker shows a code on their phone and staff scan it",
   },
 ];
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-case-study-eyebrow">{children}</p>;
-}
-
-function Section({
-  id,
-  label,
-  title,
-  children,
-}: {
-  id: string;
-  label: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="case-study-section" id={id}>
-      <Eyebrow>{label}</Eyebrow>
-      <h2 className="text-case-study-section-title">{title}</h2>
-      <div className="case-study-prose text-case-study-body">{children}</div>
-    </section>
-  );
-}
-
-function Media({
-  src,
-  alt,
-  caption,
-  width,
-  height,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  caption?: string;
-  width: number;
-  height: number;
-  className?: string;
-}) {
-  return (
-    <figure className={`case-study-media ${className}`}>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        unoptimized={src.toLowerCase().endsWith(".gif")}
-        sizes="(max-width: 760px) 100vw, 920px"
-      />
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
 
 export default function DubcoinSystemPage() {
   return (
-    <>
-      <SiteHeader />
-      <div className="case-study-page case-study-layout">
-        <CaseStudyScrollFade />
-        {/* ---------- Sidebar ---------- */}
-        <aside className="case-study-sidebar" aria-label="Case study sections">
-          <Link className="case-study-homeLink" href="/" aria-label="Ariana Cao home">
-            <Image src="/apple_logo.svg" alt="Apple" width={28} height={28} />
-          </Link>
-          <nav>
-            {sections.map(([id, label]) => (
-              <a key={id} href={`#${id}`}>
-                {label}
-              </a>
-            ))}
-          </nav>
-          <a className="case-study-backTop" href="#top">
-            ↑ <span>BACK TO TOP</span>
-          </a>
-        </aside>
+    <CaseStudyLayout
+      sections={sections}
+      cover={{
+        src: "/images/DubCoin/dubcoins-case-study-hero.webp",
+        alt: "The redesigned DubHacks dashboard, showing the schedule and DubCoin balance",
+      }}
+      next={{
+        href: "/work/spur",
+        title: "Spur",
+        description: "Keeping the context behind saved inspiration, so people make something with it.",
+        src: "/images/Spur/spur-hero.png",
+        alt: "Spur app screens",
+      }}
+    >
+      <Intro
+        title="Getting a hackathon’s prize line back on schedule"
+        dek="Hackers at DubHacks earn DubCoins and trade them for prizes. I helped replace the spreadsheet behind it with QR codes, then led a redesign of the whole dashboard."
+        meta={[
+          {
+            label: "Role",
+            value: (
+              <>
+                Product designer, 2025
+                <br />
+                Product design lead, 2026
+              </>
+            ),
+          },
+          { label: "Timeline", value: "Jul 2025 to Oct 2026" },
+          { label: "Team", value: "Ariana Cao, Annie Chang, Medha Rawat, Audrey Wu" },
+          { label: "Tools", value: "Figma, Figr, Lovable, Codex, Tailwind CSS" },
+        ]}
+      />
 
-        <main className="case-study-main" id="top">
-          {/* ---------- Cover ---------- */}
-          <div className="case-study-cover">
-            <picture>
-              <source
-                media="(min-width: 1600px)"
-                srcSet="/images/DubCoin/dubcoins-case-study-hero-XL.png"
-              />
-              <Image
-                src="/images/DubCoin/dubcoins-case-study-hero.webp"
-                alt="DubCoin hacker profile and prize redemption experience"
-                fill
-                priority
-                sizes="(max-width: 760px) 100vw, calc(100vw - 200px)"
-              />
-            </picture>
-          </div>
+      <Stats
+        items={[
+          {
+            value: "2 hrs over to on time",
+            label: "prize redemption against its schedule, 2024 to 2026",
+          },
+          { value: "78%", label: "of checked-in hackers adopted the hacker profile, 2025" },
+          { value: "237 prizes", label: "redeemed by 148 hackers, 2025" },
+        ]}
+      />
 
-          <article className="case-study-article">
-            {/* ---------- Intro ---------- */}
-            <header className="case-study-intro">
-              <h1 className="text-case-study-page-title">
-                From a 3-hour Excel line to a DubCoin system
-              </h1>
-              <p className="case-study-dek">
-                A two-part case study: a hacker profile that shipped in 2025, and a
-                data-informed redesign for 2026.
-              </p>
-
-              <div className="case-study-meta">
-                <div>
-                  <Eyebrow>Timeline</Eyebrow>
-                  <p>
-                    Sep 2025 - Oct 2026
-                  </p>
-                </div>
-                <div>
-                  <Eyebrow>Role</Eyebrow>
-                  <p>
-                    Product Design Lead
-                  </p>
-                </div>
-                <div>
-                  <Eyebrow>Team</Eyebrow>
-                  <p>
-                    Ariana Cao
-                    <br />
-                    Annie Chang
-                    <br />
-                    Medha Rawat
-                    <br />
-                    Audrey Wu
-                  </p>
-                </div>
-                <div>
-                  <Eyebrow>Tools</Eyebrow>
-                  <p>
-                    Figma, Figr, Lovable,
-                    <br />
-                    Codex, Tailwind CSS
-                  </p>
-                </div>
+      <Section
+        id="problem"
+        label="Problem, 2024"
+        title="Prize redemption was scheduled for one hour. It took about three."
+      >
+        <p>
+          Five tired staff members shared one spreadsheet to look up hackers, update balances, track
+          stock, and hand out prizes. Lines wrapped around the room, and some prizes ran out before
+          people reached the table. Directors called it the biggest pain point of the year.
+        </p>
+        <Media caption="The 2024 system. Data is blurred.">
+          <Picture
+            src="/images/DubCoin/dubcoin-spreadsheet.webp"
+            width={3840}
+            height={1567}
+            alt="A Google Sheet named DubCoin FINAL listing prize items and quantities"
+          />
+        </Media>
+        <h3>Staff were acting as the database</h3>
+        <p>
+          We mapped the 2024 flow with co-directors Erika and Nolan and design advisor Meiyao. Three
+          issues stood out.
+        </p>
+        <ul className="case-study-cards">
+          {ISSUES.map(({ title, description }) => (
+            <li key={title}>
+              <div className="case-study-card-copy">
+                <h4>{title}</h4>
+                <p>{description}</p>
               </div>
-            </header>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-            {/* ---------- Stats ---------- */}
-            <section className="case-study-dataGrid" aria-label="Project data">
-              {impact.map((stat) => (
-                <div key={stat.value}>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
-            </section>
-
-            {/* ---------- Context ---------- */}
-            <Section
-              id="context"
-              label="Context"
-              title="Redemption took two hours longer than scheduled."
-            >
-              <p>
-                Redemption was scheduled for one hour on Sunday. It took about
-                three. Five tired staff shared one Excel sheet to look up 
-                hackers, update balances, track inventory, and hand prizes out.
-              </p>
-
-              <Media
-                width={1715}
-                height={850}
-                src="/images/DubCoin/line-of-hackers.png"
-                alt="Line of hackers waiting for prize redemption from 2024"
-                caption="Hackers waited in long lines for prize redemption."
-              />
-
-              <p>
-                Lines wrapped around room, and some prizes ran out before people reached the table. 
-                According to directors, it was the biggest pain point of 2024.
-              </p>
-
-            </Section>
-
-            <Section
-              id="brief"
-              label="Brief"
-              title="Build a personalized hub."
-            >
-              <p>
-                The brief came in early July, with design due at the end of August. Tech had a skeleton UI, workshop QR codes, and a database. Design defined the experience and what the backend needed.
-              </p>
-
-              <div className="case-study-callout">
-                <Eyebrow>The brief</Eyebrow>
-                <p>
-                  Build a personalized hacker hub that centralizes information,
-                  cuts day-of questions, and shows each hacker a clear view of
-                  their experience.
-                </p>
+      <Section
+        id="options"
+        label="Three options, 2025"
+        title="We sketched three ways to redeem a prize, and chose QR codes."
+      >
+        <p>
+          The brief was a personal hub for every hacker. The hardest part was how people would trade
+          DubCoins for prizes, so we compared three flows before designing screens.
+        </p>
+        <ul className="case-study-cards">
+          {OPTIONS.map(({ title, tag, description, alt, ...image }) => (
+            <li key={title} className={tag === "Chosen" ? "is-chosen" : undefined}>
+              <Image {...image} alt={alt} sizes="(max-width: 1000px) 100vw, 320px" />
+              <div className="case-study-card-copy">
+                <p className="case-study-tag">{tag}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-              <Media
-                width={1715}
-                height={1110}
-                src="/images/DubCoin/project-timeline-dark.png"
-                alt="Timeline"
-                caption="Early July brief → end of Aug design deadline → Sept ship → Oct hackathon."
-              />
-            </Section>
+      <Section
+        id="release"
+        label="At the event, 2025 to 2026"
+        title="QR codes shipped. Then the event showed us they needed a backup."
+      >
+        <p>
+          The 2025 profile gave every hacker a personal code, a DubCoin balance, and event details
+          in one place. I worked on the home page logic, countdown, navigation, and judging. Annie
+          designed the staff side, and Medha led most screens and that year’s design system.
+        </p>
+        <Media caption="The 2025 release: a personal QR code, a DubCoin balance, and the prize list.">
+          <Picture
+            src="/images/DubCoin/hacker-profile-screens.png"
+            width={1024}
+            height={768}
+            alt="Three phone screens from 2025: a personal QR code, a DubCoin balance with activity, and a prize list"
+          />
+        </Media>
+        <h3>What we learned in 2025</h3>
+        <p>Afterward, I asked the tech lead for the usage data and compared it with our assumptions.</p>
+        <ul>
+          <li>
+            <strong>Scanning could be slow.</strong> Camera focus, lighting, and Wi-Fi added an
+            estimated 1 to 4 seconds per scan.
+          </li>
+          <li>
+            <strong>Most people skipped the social profile.</strong> About 17% added a bio,
+            LinkedIn, or GitHub.
+          </li>
+          <li>
+            <strong>Phones and laptops were split 50/50.</strong> Laptops came out at desks, and
+            phones at the prize table and workshops.
+          </li>
+        </ul>
+        <h3>In 2026, typing came back next to QR</h3>
+        <p>
+          Venmo lets you pay by code or by username, and the same idea works at a prize table. A QR
+          code is faster and avoids typos. A username still works when a phone dies or a scan fails,
+          and staff can help from whichever device they have.
+        </p>
+        <p>
+          The 2026 event ran on the 2025 design with that change, plus small updates to type and
+          color. Redemption finished on time.
+        </p>
+        <Media caption="Staff at the prize table during the 2026 hackathon.">
+          <Clip
+            src="/videos/dubcoin/prize-table-2026.mp4"
+            poster="/videos/dubcoin/prize-table-2026-poster.jpg"
+            width={1080}
+            height={608}
+            label="Staff in pink shirts helping a line of hackers redeem prizes with laptops and phones"
+          />
+        </Media>
+      </Section>
 
-            {/* ---------- Insights ---------- */}
-            <Section
-              id="insights"
-              label="Insights"
-              title="Staff were acting as the database."
-            >
-              <p>
-                We mapped the 2024 flow with context from co-directors Erika and
-                Nolan, and design advisor Meiyao. 
-              </p>
-                  <section className="case-study-stats" aria-label="Project data">
-                    {stats.map((stat) => (
-                      <div key={stat.value}>
-                        <strong>{stat.value}</strong>
-                        <p>{stat.label}</p>
-                      </div>
-                    ))}
-                  </section>
+      <Section
+        id="redesign"
+        label="Redesign, 2026"
+        title="Meanwhile, I redesigned the dashboard around what hackers use most."
+      >
+        <p>
+          I led a new dashboard, DubCoin flow, and design system, and tested them with three
+          hackers. These are the decisions that changed the most.
+        </p>
 
-              <Media
-                width={1715}
-                height={870}
-                src="/images/DubCoin/hacker-journey-map.png"
-                alt="User journey map for a first-time DubHacks hacker"
-                caption="User journey map for a first-time DubHacks hacker, from the acceptance email through post-event follow-up."
-              />
+        <h3>Home: the schedule and DubCoins come first</h3>
+        <p>
+          The bio started out as part of the home page. Hackers didn’t think it would be of any use,
+          which fit what we saw in 2025. I moved it behind the profile, where you click to edit it,
+          the way other apps do.
+        </p>
+        <p>
+          That left room for what they do use. One hacker said the schedule is what they use the
+          most, and hackers also relied on their DubCoin balance, so both now show first.
+        </p>
+        <Compare
+          wide
+          early={{
+            label: "2025",
+            note: "The countdown fills the screen, and DubCoins sit in a corner.",
+            src: "/images/DubCoin/compare-home-2025.webp",
+            width: 1500,
+            height: 1040,
+            alt: "2025 home page: a large pink countdown above the start of the schedule",
+          }}
+          chosen={{
+            label: "Redesign",
+            note: "The schedule and DubCoin balance sit side by side.",
+            src: "/images/DubCoin/compare-home-redesign.webp",
+            width: 1500,
+            height: 1040,
+            alt: "Redesigned home page: a slim countdown above the schedule and a DubCoin balance of 20",
+          }}
+        />
 
-              <p>
-                Three issues stood out:
-              </p>
+        <h3>Redeeming: a code or a username</h3>
+        <p>
+          The backup from the event became part of the design. One screen shows both, with the
+          username large enough to read across a table.
+        </p>
+        <Compare
+          early={{
+            label: "2025",
+            note: "QR code only.",
+            src: "/images/DubCoin/compare-redeem-2025.webp",
+            width: 1200,
+            height: 1200,
+            alt: "2025 redeem screen with a name, balance, and QR code",
+          }}
+          chosen={{
+            label: "Redesign",
+            note: "QR code and username, with the balance below.",
+            src: "/images/DubCoin/compare-redeem-redesign.webp",
+            width: 1200,
+            height: 1200,
+            alt: "Redesigned redeem screen with a QR code, the username annakim, and a balance of 50",
+          }}
+        />
 
-              <div className="case-study-threeCards">
-                <div>
-                  <b>Manual</b>
-                  <p>Every transaction needed someone to edit a spreadsheet by hand.</p>
-                </div>
-                <div>
-                  <b>Opaque</b>
-                  <p>
-                    Hackers couldn’t see their own balance. “How many DubCoins do I
-                    have?”
-                  </p>
-                </div>
-                <div>
-                  <b>Disconnected</b>
-                  <p>
-                    Staff had to match a person’s balance to available prizes from
-                    memory.
-                  </p>
-                </div>
-              </div>
-
-              <p>
-                The system pushed memory and coordination onto people. The profile
-                could make information visible, while redemption needed a flow staff
-                could run quickly and reliably.
-              </p>
-            </Section>
-
-            {/* ---------- Version 1 ---------- */}
-            <Section
-              id="version-one"
-              label="Version 1 · 2025"
-              title="Exploring three models for DubCoin redemption."
-            >
-              <p>
-                The hardest question was how hackers should redeem DubCoins. 
-              </p>
-              <p className="case-study-note">
-                Before development, we used a Lovable prototype to help tech and
-                directors react to the direction.
-                Annie built the staff side, Medha
-                led most screens and the design system, and I worked on Home logic,
-                countdown, navigation, and judging.
-              </p>
-              <h3>Pick-up system (rejected).</h3>
-              <Media width={1200} height={900} src="/images/DubCoin/ideation-sketches-pick-up-system.jpg" alt="Ideation sketches for the DubCoin prize pick-up system" caption="Pick-up system: hackers redeem on their own device and collect prizes at a table." />
-              <p>
-                Hackers redeem on their own device, then pick up at a table.
-              </p>
-              <ul>
-                <li>• Items only appear if staff toggle visibility and the hacker has enough balance</li>
-                <li>• Inventory updates the instant someone redeems, so 200 people can&apos;t claim 1 item</li>
-                <li>• Hackers go up in waves; caps of 3-4 items; prizes unlock late to keep people for closing ceremony</li>
-              </ul>
-              <h3>Revamped manual typing.</h3>
-              <Media width={1200} height={900} src="/images/DubCoin/ideation-sketches-typing.jpg" alt="Ideation sketches for staff manually looking up and typing DubCoin redemptions" caption="Manual typing: staff search for a hacker and record each prize redemption." />
-              <p>
-                Staff would still look hackers up by hand, but in a purpose-built 
-                search tool instead of a shared Excel sheet.
-              </p>
-              <h3>QR redemption (shipped).</h3>
-              <Media width={1200} height={900} src="/images/DubCoin/ideation-sketch-qr-codes.jpg" alt="Ideation sketches for redeeming DubCoins with personal QR codes" caption="QR redemption using a personal code at the prize table." />
-              <p>
-                Every hacker gets a personal QR code, the same kind used for earning 
-                at workshops. Staff scan it at the prize table, check redemption history, 
-                and mark the item claimed.
-              </p>
-
-            </Section>
-
-            {/* ---------- Version 1 ---------- */}
-            <Section
-              id="version-one"
-              label="Version 1 · 2025"
-              title="We chose QR redemption because it built on a familiar workflow."
-            >
-              <p>
-                Each hacker had a personal QR code;
-                staff scanned it at the prize table, checked the redemption history,
-                and marked items claimed. Staff were a resource we already had, and
-                the pattern reused workshop QR codes.
-              </p>
-
-              <Media
-                width={1024}
-                height={768}
-                src="/images/DubCoin/hacker-profile-screens.png"
-                alt="Screens from the 2025 DubHacks hacker profile"
-                caption="The first release combined a hacker profile, DubCoins, directory, and event information."
-              />
-
-            </Section>
-
-            {/* ---------- What we learned ---------- */}
-            <Section
-              id="learnings"
-              label="What we learned"
-              title="The hackathon taught us what the prototype couldn’t."
-            >
-              <p>
-                After launch, I asked the tech lead for the usage data and compared
-                our assumptions with how hackers actually used the profile.
-              </p>
-
-              <div className="case-study-dataGrid">
-                <div>
-                  <strong>1,030</strong>
-                  <span>registered hackers</span>
-                </div>
-                <div>
-                  <strong>331</strong>
-                  <span>completed the pre-event quiz</span>
-                </div>
-                <div>
-                  <strong>243</strong>
-                  <span>attended workshops</span>
-                </div>
-                <div>
-                  <strong>148</strong>
-                  <span>redeemed 237 prizes</span>
-                </div>
-              </div>
-
-              <ul>
-                <li>
-                  <strong>Some experienced slow scanning with QR codes.</strong> Camera focus, lighting,
-                  and Wi-Fi introduced an estimated 1-4 seconds per scan.
-                </li>
-                <li>
-                  <strong>Most hackers skipped the social profile.</strong> About 17%
-                  filled in a bio, LinkedIn, or GitHub.
-                </li>
-                <li>
-                  <strong>Device of choice was 50/50 between laptops and phones.</strong> Laptops came out while hackers were sitting, phones came out most
-                  often at the prize table and at workshops.
-                </li>
-              </ul>
-
-              <figure className="case-study-media">
-                <video
-                  src="/images/DubCoin/dh26-day-of-dubcoin-redemption.mp4"
-                  aria-label="Staff redeeming prizes at the 2025 DubHacks hackathon"
-                  width={1280}
-                  height={720}
-                  className="block h-auto w-full"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                />
-                <figcaption>Real life staff flow redeeming DubCoins from line of hackers.</figcaption>
-              </figure>
-              <h3>Two takeaways</h3>
-
-              <p>
-                1. The profile should shrink the social side 
-                and lead with information and DubCoins.
-              </p>
-              <p>
-                2. The redemption flow should support both QR scanning and manual search, 
-                so staff can use whichever fits their device.
-              </p>
-            </Section>
-
-            {/* ---------- Final Solution ---------- */}
-            <Section
-              id="final-solution"
-              label="Final Solution"
-              title="Same problem, simpler bet: hackers show a code or username; staff scan or search."
-            >
-              <p>
-                The redesigned dashboard is planned for user testing during the 2026
-                hackathon. Here are the decisions that carry the research forward.
-              </p>
-
-              <div className="case-study-decisions case-study-decisions-main">
-              {DECISIONS.slice(0, 7).map((d, i) => (
-                <div className="case-study-decision" key={d.title}>
-                  <div className="case-study-decision-media">
-                    {d.media.map((m) => (
-                      <img
-                        key={m.src}
-                        src={m.src}
-                        alt={m.alt}
-                        loading="lazy"
-                        className={m.viewportHeight ? "case-study-viewport-gif" : undefined}
-                      />
-                    ))}
-                  </div>
-                  <div className="case-study-decision-text">
-                    <span className="case-study-decision-num">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{d.title}</h3>
-                    <p>{d.body}</p>
-                    <p><span className="case-study-addresses-label">Addresses:</span> {d.painPoint}</p>
-                  </div>
-                </div>
-              ))}
-              </div>
-
-              <div className="case-study-other-features">
-                <h3>Other features</h3>
-                <p className="case-study-other-features-intro">
-                  Additional details that support the experience without shaping its core direction.
-                </p>
-                <div className="case-study-decisions case-study-decisions-other">
-                {DECISIONS.slice(7).map((d, i) => (
-                  <div className="case-study-decision" key={d.title}>
-                    <div className="case-study-decision-media">
-                      {d.media.map((m) => (
-                        <img key={m.src} src={m.src} alt={m.alt} loading="lazy" />
-                      ))}
-                    </div>
-                    <div className="case-study-decision-text">
-                      <span className="case-study-decision-num">
-                        {String(i + 8).padStart(2, "0")}
-                      </span>
-                      <h3>{d.title}</h3>
-                      <p>{d.body}</p>
-                      <p><span className="case-study-addresses-label">Addresses:</span> {d.painPoint}</p>
-                    </div>
-                  </div>
-                ))}
-                </div>
-              </div>
-
-              <div className="case-study-status">
-                <Eyebrow>Build status</Eyebrow>
-                <p>
-                  Version 2 is designed and entering user testing, but it has not
-                  shipped. The tech team is focused on the judging algorithm; the
-                  profile is planned for release next year.
-                </p>
-              </div>
-            </Section>
-
-            {/* ---------- Outcome ---------- */}
-            <Section
-              id="outcome"
-              label="Outcome"
-              title="V1 shipped. V2 is designed, and not live yet."
-            >
-              <p>
-                The first profile served 1,030 hackers in 2025 and gave us evidence
-                to shape the next iteration. Version 2 has a complete design
-                direction and system ready for testing and a future build.
-              </p>
-              <p>
-                At the 2026 hackathon, I plan to test with available hackers and
-                prize-table staff. Tasks include checking a balance, finding an
-                affordable prize, showing a username, searching for a hacker,
-                redeeming, and reversing a transaction. I’ll track time to
-                item-in-hand, errors, and requests for help.
-              </p>
-            </Section>
-
-            {/* ---------- Reflection ---------- */}
-            <Section
-              id="reflection"
-              label="Reflection"
-              title="What I’d tell my past self."
-            >
-              <ul>
-                <li>
-                  <strong>Test in the real room.</strong> Lighting, lines, and
-                  crowded Wi-Fi mattered more than the QR flow’s neat prototype.
-                </li>
-                <li>
-                  <strong>A failed bet is still useful data.</strong> Watching QR slow
-                  people down gave us a clear reason to change course.
-                </li>
-                <li>
-                  <strong>People are a resource too.</strong> Staff made a simpler
-                  flow viable while the backend matured.
-                </li>
-                <li>
-                  <strong>Ask for the data.</strong> Usage files changed the
-                  direction of the redesign.
-                </li>
-              </ul>
-            </Section>
-
-            {/* ---------- Next steps ---------- */}
-            <Section
-              id="next-steps"
-              label="Next steps"
-              title="Where it goes from here."
-            >
-              <ol className="case-study-nextSteps">
-                <li>
-                  <span>01</span>
-                  <p>User-test the v2 hacker and staff flows during the event. Done actually! Updates incoming</p>
-                </li>
-                <li>
-                  <span>02</span>
-                  <p>
-                    Design for 5–9 staff working at once, including stock holds,
-                    transaction locking, and clear conflict recovery.
-                  </p>
-                </li>
-                <li>
-                  <span>03</span>
-                  <p>
-                    Improve the mobile username/QR code view with an
-                    auto-brightness request for tech.
-                  </p>
-                </li>
-                <li>
-                  <span>05</span>
-                  <p>Work with tech on admin controls for prize visibility and overrides.</p>
-                </li>
-                <li>
-                  <span>04</span>
-                  <p>Actually ship the redesigned flows!!!</p>
-                </li>
-              </ol>
-            </Section>
-
-            <Link className="case-study-nextProject" href="/work/spur">
-              <div className="case-study-nextProject-copy">
-                <Eyebrow>Check out next</Eyebrow>
-                <h2>Spur</h2>
-                <p>
-                  Turning cluttered saves into creative action with a workspace
-                  built for inspiration.
-                </p>
-                <span>View case study <span aria-hidden="true">↗</span></span>
-              </div>
-              <div className="case-study-nextProject-image">
-                <Image
-                  src="/images/Spur/spur-hero.png"
-                  alt="Preview of the Spur creative inspiration app case study"
-                  fill
-                  sizes="(max-width: 760px) 100vw, 320px"
-                />
-              </div>
-            </Link>
-
-            <div className="case-study-endnav">
-              <Link href="/work">← Back to work</Link>
+        <h3>Checking out: a cart or no cart</h3>
+        <p>I first designed redemption like a store checkout, then took the cart out.</p>
+        <ul className="case-study-cards case-study-cards--two">
+          <li>
+            <div className="case-study-card-copy">
+              <p className="case-study-tag">Early</p>
+              <h4>With a cart</h4>
+              <p>Add prizes, review the cart total and remaining balance, then check out.</p>
             </div>
-          </article>
-        </main>
-      </div>
-      <Footer />
-    </>
+          </li>
+          <li className="is-chosen">
+            <div className="case-study-card-copy">
+              <p className="case-study-tag">Chosen</p>
+              <h4>No cart</h4>
+              <p>Choose a prize, confirm it, and hand it over.</p>
+            </div>
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="final-solution"
+        label="Final design"
+        title="Staff can find a hacker, redeem a prize, and fix a mistake on one screen."
+      >
+        <p>This design has been tested with hackers. It isn’t live yet.</p>
+        <div className="case-study-features">
+          <Feature
+            title="Find a hacker, then redeem"
+            description="Scan a code or search a username. Search handles typos and partial names, and both paths lead to the same confirmation."
+          >
+            <Clip
+              src="/videos/dubcoin/staff-find-and-redeem.mp4"
+              poster="/videos/dubcoin/staff-find-and-redeem-poster.jpg"
+              width={1200}
+              height={790}
+              label="Staff searching for a hacker, choosing a prize, and confirming the redemption"
+            />
+          </Feature>
+          <Feature
+            title="See what they can afford"
+            description="Filters narrow the list to prizes a hacker can redeem. Anything out of reach is labeled, so nobody has to do the math."
+          >
+            <Clip
+              src="/videos/dubcoin/prize-filters.mp4"
+              poster="/videos/dubcoin/prize-filters-poster.jpg"
+              width={1054}
+              height={616}
+              label="Filtering the prize list by what is in stock and affordable"
+            />
+          </Feature>
+          <Feature
+            title="Undo a mistake at the table"
+            description="Recent redemptions stay on the same screen, so staff can reverse one without holding up the line."
+          >
+            <Clip
+              src="/videos/dubcoin/undo-redemption.mp4"
+              poster="/videos/dubcoin/undo-redemption-poster.jpg"
+              width={1200}
+              height={790}
+              label="Staff undoing a recent redemption from the list beside the prizes"
+            />
+          </Feature>
+        </div>
+
+        <h3>The system behind it</h3>
+        <div className="case-study-extras">
+          <Extra
+            title="Design system"
+            description="Figr helped generate a starting point. I directed the color, type, spacing, and components. Buttons are near-black because white on our pink only reaches 3.6:1 contrast."
+          >
+            <Clip
+              src="/videos/dubcoin/design-system-components.mp4"
+              poster="/videos/dubcoin/design-system-components-poster.jpg"
+              width={1000}
+              height={752}
+              frame="fill"
+              label="Scrolling through design system components, including inputs, toggles, and list rows"
+            />
+          </Extra>
+          <Extra
+            title="Dark mode"
+            description="The same system in a dark theme, for a dim venue late at night."
+          >
+            <Clip
+              src="/videos/dubcoin/dark-mode.mp4"
+              poster="/videos/dubcoin/dark-mode-poster.jpg"
+              width={1000}
+              height={632}
+              frame="fill"
+              label="Switching the dashboard from light to dark mode"
+            />
+          </Extra>
+        </div>
+      </Section>
+
+      <Section
+        id="outcome"
+        label="Outcome"
+        title="Redemption went from two hours over schedule to on time."
+      >
+        <ul>
+          <li>
+            <strong>Live:</strong> the hacker profile, with QR and username redemption. In 2025, 78%
+            of checked-in hackers adopted it.
+          </li>
+          <li>
+            <strong>Tested, not live yet:</strong> the redesigned dashboard, DubCoin flow, and
+            design system.
+          </li>
+        </ul>
+        <h3>Before the redesign ships</h3>
+        <ol className="case-study-steps">
+          <li>
+            <p>Design for 5 to 9 staff working at once, so two people can’t give away the same item.</p>
+          </li>
+          <li>
+            <p>Raise screen brightness automatically when a hacker opens their code.</p>
+          </li>
+          <li>
+            <p>Work with tech on admin controls for which prizes are visible.</p>
+          </li>
+        </ol>
+      </Section>
+
+      <Section id="reflection" label="Reflection" title="What I’d tell my past self.">
+        <ul>
+          <li>
+            <strong>Test in the real room.</strong> Lighting, lines, and crowded Wi-Fi mattered more
+            than how neat the QR prototype looked.
+          </li>
+          <li>
+            <strong>Ask for the data.</strong> The usage files changed the direction of the
+            redesign.
+          </li>
+          <li>
+            <strong>An idea you turn down can come back.</strong> Typing lost to QR in 2025, and was
+            the right backup a year later.
+          </li>
+        </ul>
+      </Section>
+    </CaseStudyLayout>
   );
 }

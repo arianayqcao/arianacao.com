@@ -192,7 +192,7 @@ const SPUR_CARD: FeaturedCard = {
 };
 
 const DUBCOIN_CARD: FeaturedCard = {
-  eyebrow: "DubHacks · 2026 · Shipped · Product Design Lead",
+  eyebrow: "DubHacks · Shipped 2025 · Redesign 2026 · Product Design Lead",
   title: "A faster way to hand out prizes at a hackathon.",
   description: "Redesigning the DubCoin experience for the largest hackathon in the PNW.",
   href: "/work/dubcoin-system",
