@@ -146,6 +146,18 @@ export default function SpurPage() {
         title="Our first version was good at collecting. That was the problem."
       >
         <p>
+          We started with user flows for searching, importing inspiration, creating a project, and
+          onboarding, to map how one save becomes a finished idea.
+        </p>
+        <Media caption="Four early user flows.">
+          <Picture
+            src="/images/Spur/user-flows.webp"
+            width={5950}
+            height={3347}
+            alt="Four user flow diagrams for Spur: media search, importing inspiration, project creation, and onboarding"
+          />
+        </Media>
+        <p>
           Sam led a vibe-coded, mid-fidelity prototype for saving content and creating workspaces,
           and we tried it with three designers.
         </p>
@@ -278,6 +290,19 @@ export default function SpurPage() {
               height={956}
               frame="fit"
               label="Creating a workspace for a design club poster"
+            />
+          </Feature>
+          <Feature
+            title="Search intentionally"
+            description="Spur reminds you what you’re looking for while you browse, so you take quick deep dives instead of falling down rabbit holes. Everything you save goes straight to your active workspace."
+          >
+            <Clip
+              src="/videos/spur/search-with-intent.mp4"
+              poster="/videos/spur/search-with-intent-poster.jpg"
+              width={1234}
+              height={956}
+              frame="fit"
+              label="Starting an intentional search from a typography board"
             />
           </Feature>
         </div>

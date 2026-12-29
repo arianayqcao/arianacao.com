@@ -135,6 +135,14 @@ export default function DubcoinSystemPage() {
           stock, and hand out prizes. Lines wrapped around the room, and some prizes ran out before
           people reached the table. Directors called it the biggest pain point of the year.
         </p>
+        <Media caption="Hackers waiting for prize redemption in 2024.">
+          <Picture
+            src="/images/DubCoin/line-of-hackers-cropped.webp"
+            width={1097}
+            height={328}
+            alt="A crowded hall of hackers, some standing and waiting behind tables of laptops"
+          />
+        </Media>
         <Media caption="The 2024 system. Data is blurred.">
           <Picture
             src="/images/DubCoin/dubcoin-spreadsheet.webp"
@@ -145,9 +153,17 @@ export default function DubcoinSystemPage() {
         </Media>
         <h3>Staff were acting as the database</h3>
         <p>
-          We mapped the 2024 flow with co-directors Erika and Nolan and design advisor Meiyao. Three
-          issues stood out.
+          We mapped the 2024 flow with co-directors Erika and Nolan and design advisor Meiyao.
         </p>
+        <Media caption="Journey map for a first-time hacker, from before the event to after it.">
+          <Picture
+            src="/images/DubCoin/journey-map-cropped.webp"
+            width={2880}
+            height={1397}
+            alt="Journey map in five stages: excited before the event, overwhelmed on arrival, short on time while hacking, stuck in long lines without a visible DubCoin balance, and unable to revisit projects afterward"
+          />
+        </Media>
+        <p>Three issues stood out around DubCoins:</p>
         <ul className="case-study-cards">
           {ISSUES.map(({ title, description }) => (
             <li key={title}>
